@@ -13,13 +13,13 @@ spring:
       username: ${cinema.datasource.username}
       password: ${cinema.datasource.password}
   redis:
-    port: ${sky.redis.port}
-    host: ${sky.redis.host}
-    database: ${sky.redis.database}
+    port: ${cinema.redis.port}
+    host: ${cinema.redis.host}
+    database: ${cinema.redis.database}
 mybatis:
   #mapper配置文件
   mapper-locations: classpath:mapper/*.xml
-  type-aliases-package: com.yx.entity
+  type-aliases-package: com.cinema.entity
   configuration:
     #开启驼峰命名
     map-underscore-to-camel-case: true
