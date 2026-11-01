@@ -28,6 +28,11 @@ public class UserController {
     @Autowired
     private JwtProperties jwtProperties;
 
+    /**
+     * 用户登录
+     * @param userLoginDTO
+     * @return
+     */
     @PostMapping("/login")
     @ApiOperation(value = "用户登录")
     public Result<UserLoginVO>login(@RequestBody UserLoginDTO userLoginDTO){
@@ -46,5 +51,16 @@ public class UserController {
                 .token(token)
                 .build();
         return Result.success(userLoginVO);
+    }
+
+
+    /**
+     * 用户退出
+     * @return
+     */
+    @PostMapping("/logout")
+    @ApiOperation(value = "用户退出")
+    public Result logout(){
+        return Result.success();
     }
 }
