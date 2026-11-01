@@ -43,5 +43,11 @@
         </where>
         order by create_time desc
     </select>
+    <select id="getByCategoryId" resultType="com.cinema.entity.Setmeal" parameterType="Setmeal">
+        select * from good <where>
+        <if test="status !=null"> and status =#{status}</if>
+        <if test="categoryId !=null">and category_id=#{categoryId} </if>
+    </where>
+    </select>
 
 </mapper>

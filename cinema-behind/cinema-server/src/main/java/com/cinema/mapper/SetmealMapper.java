@@ -55,4 +55,10 @@ public interface SetmealMapper {
 
     void update(Setmeal setmeal);
 
+    /**
+     * 根据分类查询套餐
+     * @param setmeal
+     * @return
+     */
+    List<Setmeal> getByCategoryId(Setmeal setmeal);
 }

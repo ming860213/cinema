@@ -47,4 +47,11 @@ public interface SetmealService {
      * @param setmealDTO
      */
     void update(SetmealDTO setmealDTO);
+
+    /**
+     * 条件查询套餐和商品
+     * @param categoryId
+     * @return
+     */
+    List<SetmealVO> listWithGoods(Long categoryId);
 }

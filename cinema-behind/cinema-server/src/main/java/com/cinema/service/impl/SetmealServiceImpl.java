@@ -133,4 +133,29 @@ public class SetmealServiceImpl implements SetmealService {
 
 
     }
+
+    /**
+     * 根据分类查询套餐和商品
+     * @param categoryId
+     * @return
+     */
+    public List<SetmealVO> listWithGoods(Long categoryId) {
+        Setmeal setmeal = Setmeal.builder()
+                .categoryId(categoryId)
+                .status(StatusConstant.ENABLE)
+                .build();
+        List<Setmeal>setmealList=setmealMapper.getByCategoryId(setmeal);
+        List<SetmealVO>setmealVOList=new ArrayList<>();
+        for(Setmeal sm:setmealList){
+            SetmealVO setmealVO=new SetmealVO();
+            BeanUtils.copyProperties(sm,setmealVO);
+            List<SetmealGood>setmealGoods=setmealGoodMapper.getBySetmealId(sm.getId());
+            if(!setmealGoods.isEmpty()){
+                setmealVO.setSetmealGoods(setmealGoods);
+                setmealVOList.add(setmealVO);
+            }
+        }
+        return setmealVOList;
+
+    }
 }
