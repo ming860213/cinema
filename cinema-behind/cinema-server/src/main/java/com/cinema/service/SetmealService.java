@@ -3,6 +3,7 @@ package com.cinema.service;
 import com.cinema.dto.SetmealDTO;
 import com.cinema.dto.SetmealPageQueryDTO;
 import com.cinema.result.PageResult;
+import com.cinema.vo.GoodItemVO;
 import com.cinema.vo.SetmealVO;
 
 import java.util.List;
@@ -54,4 +55,12 @@ public interface SetmealService {
      * @return
      */
     List<SetmealVO> listWithGoods(Long categoryId);
+
+    /**
+     * 根据套餐id查询包含的菜品
+     *
+     * @param id
+     * @return
+     */
+    List<GoodItemVO> checkGood(Long id);
 }

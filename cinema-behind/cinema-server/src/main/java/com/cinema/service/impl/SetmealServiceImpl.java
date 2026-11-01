@@ -5,13 +5,16 @@ import com.cinema.constant.MessageConstant;
 import com.cinema.constant.StatusConstant;
 import com.cinema.dto.SetmealDTO;
 import com.cinema.dto.SetmealPageQueryDTO;
+import com.cinema.entity.Good;
 import com.cinema.entity.Setmeal;
 import com.cinema.entity.SetmealGood;
 import com.cinema.exception.DeletionNotAllowedException;
+import com.cinema.mapper.GoodMapper;
 import com.cinema.mapper.SetmealGoodMapper;
 import com.cinema.mapper.SetmealMapper;
 import com.cinema.result.PageResult;
 import com.cinema.service.SetmealService;
+import com.cinema.vo.GoodItemVO;
 import com.cinema.vo.SetmealVO;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -30,6 +33,9 @@ public class SetmealServiceImpl implements SetmealService {
     private SetmealMapper setmealMapper;
     @Autowired
     private SetmealGoodMapper setmealGoodMapper;
+    @Autowired
+    private GoodMapper goodMapper;
+
     /**
      * 新增套餐
      * @param setmealDTO
@@ -157,5 +163,26 @@ public class SetmealServiceImpl implements SetmealService {
         }
         return setmealVOList;
 
+    }
+
+    /**
+     * 根据套餐查询包含的菜品
+     * @param id
+     * @return
+     */
+    public List<GoodItemVO> checkGood(Long id) {
+       // List<SetmealGood> setmealGoods = setmealGoodMapper.getBySetmealId(id);
+    //    List<GoodItemVO> goodItemVOS=new ArrayList<>();
+      //  for(SetmealGood setmealGood:setmealGoods){
+        //    GoodItemVO goodItemVO=new GoodItemVO();
+          //  BeanUtils.copyProperties(setmealGood,goodItemVO);
+            //Good good=goodMapper.getGoodById(setmealGood.getId());
+            //if(good!=null){
+              //  goodItemVO.setImage(good.getImage());
+                //goodItemVO.setDescription(good.getDescription());
+            //}
+            //goodItemVOS.add(goodItemVO);
+        //}
+        return setmealMapper.getGoodItemById(id);
     }
 }

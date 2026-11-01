@@ -5,6 +5,7 @@ import com.cinema.dto.SetmealDTO;
 import com.cinema.dto.SetmealPageQueryDTO;
 import com.cinema.entity.Setmeal;
 import com.cinema.enumeration.OperationType;
+import com.cinema.vo.GoodItemVO;
 import com.cinema.vo.SetmealVO;
 import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
@@ -61,4 +62,11 @@ public interface SetmealMapper {
      * @return
      */
     List<Setmeal> getByCategoryId(Setmeal setmeal);
+
+    /**
+     * 根据套餐id查询包含菜品
+     * @param id
+     * @return
+     */
+    List<GoodItemVO> getGoodItemById(Long setmealId);
 }

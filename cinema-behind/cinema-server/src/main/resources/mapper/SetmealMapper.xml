@@ -49,5 +49,9 @@
         <if test="categoryId !=null">and category_id=#{categoryId} </if>
     </where>
     </select>
+    <select id="getGoodItemById" resultType="com.cinema.vo.GoodItemVO">
+        select sg.name,sg.copies,g.image,g.description from setmeal_good sg left join good g on sg.good_id=g.id
+        where sg.setmeal_id=#{setmealId}
+    </select>
 
 </mapper>
