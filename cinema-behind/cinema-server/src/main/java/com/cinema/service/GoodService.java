@@ -55,4 +55,11 @@ public interface GoodService {
      * @param id,status
      */
     void updateStatusByGoodId(Integer status, Long id);
+
+    /**
+     * 条件查询商品和口味
+     * @param categoryId
+     * @return
+     */
+    List<GoodVO> listWithCategoryId(Long categoryId);
 }

@@ -76,8 +76,7 @@ public class GoodServiceImpl implements GoodService {
         PageHelper.startPage(goodPageQueryDTO.getPage(),goodPageQueryDTO.getPageSize());
 
         Page<GoodVO>page =goodMapper.pageQuery(goodPageQueryDTO);
-        PageResult pageResult = new PageResult(page.getTotal(),page.getResult());
-        return pageResult;
+        return new PageResult(page.getTotal(),page.getResult());
     }
 
     /**
@@ -148,6 +147,30 @@ public class GoodServiceImpl implements GoodService {
                 .status(status)
                 .build();
         goodMapper.update(good);
+    }
+
+    /**
+     * 条件查询商品和口味
+     * @param categoryId
+     * @return
+     */
+    public List<GoodVO> listWithCategoryId(Long categoryId) {
+        Good good = Good.builder()
+                .categoryId(categoryId)
+                .build();
+        List<Good>goodList=goodMapper.getGoodByCategoryId(good);
+        List<GoodVO>goodVOList=new ArrayList<>();
+
+        for(Good gd:goodList){
+            GoodVO goodVO=new GoodVO();
+            BeanUtils.copyProperties(gd,goodVO);
+            List<GoodFlavor>flavors=goodFlavorMapper.getByGoodId(gd.getId());
+            if(flavors!=null&&flavors.size()>0){
+                goodVO.setFlavors(flavors);
+            }
+            goodVOList.add(goodVO);
+        }
+        return goodVOList;
     }
 
 }
