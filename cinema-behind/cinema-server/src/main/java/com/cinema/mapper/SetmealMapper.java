@@ -65,7 +65,7 @@ public interface SetmealMapper {
 
     /**
      * 根据套餐id查询包含菜品
-     * @param id
+     * @param setmealId
      * @return
      */
     List<GoodItemVO> getGoodItemById(Long setmealId);
