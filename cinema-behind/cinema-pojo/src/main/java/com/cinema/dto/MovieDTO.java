@@ -17,8 +17,5 @@ public class MovieDTO {
     private String publishCompany;
     private LocalDateTime releaseDate;
     private Integer status;
-    private LocalDateTime createTime;
-    private LocalDateTime updateTime;
-    private Long createUser;
-    private Long updateUser;
+
 }
