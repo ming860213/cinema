@@ -64,9 +64,17 @@ public interface SetmealMapper {
     List<Setmeal> getByCategoryId(Setmeal setmeal);
 
     /**
-     * 根据套餐id查询包含菜品
+     * 根据套餐id查询包含商品
      * @param setmealId
      * @return
      */
     List<GoodItemVO> getGoodItemById(Long setmealId);
+
+    /**
+     * 根据分类查询套餐个数
+     * @param categoryId
+     * @return
+     */
+    @Select("select count(setmeal.id) from setmeal where category_id=#{categoryId}")
+    Integer countByCategoryId(Long categoryId);
 }

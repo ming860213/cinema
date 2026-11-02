@@ -20,4 +20,6 @@ public class MessageConstant {
     public static final String DELETE_ON_SALE="商品处于起售中";
     public static final String RELATE_SETMEAL="商品与套餐关联";
     public static final String SETMEAL_ON_SALE = "套餐处于起售中";
+    public static final String CATEGORY_BE_RELATED_BY_SETMEAL = "分类关联套餐，无法删除";
+    public static final String CATEGORY_BE_RELATED_BY_GOOD = "分类关联商品，无法删除";
 }

@@ -54,4 +54,12 @@ public interface GoodMapper {
      * @param goodIds
      */
     void deleteBatch(List<Long> goodIds);
+
+    /**
+     * 通过分类id查询个数
+     * @param categoryId
+     * @return
+     */
+    @Select("select count(good.id) from good where category_id=#{categoryId}")
+    Integer countByCategoryId(Long categoryId);
 }
