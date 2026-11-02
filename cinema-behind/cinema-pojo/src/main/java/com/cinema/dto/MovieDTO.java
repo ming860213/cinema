@@ -10,12 +10,11 @@ public class MovieDTO {
     private Long id;
     private String name;
     private Long categoryId;
-    private BigDecimal price;
     private String image;
     private String description;
     private String publishNumber;
     private String publishCompany;
-    private LocalDateTime releaseDate;
+    private LocalDateTime releaseTime;
     private Integer status;
 
 }
