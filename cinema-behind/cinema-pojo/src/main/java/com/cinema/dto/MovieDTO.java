@@ -16,6 +16,5 @@ public class MovieDTO {
     private String publishNumber;
     private String publishCompany;
     private LocalDateTime releaseDate;
-    private Integer status;
 
 }
