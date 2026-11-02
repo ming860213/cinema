@@ -1,18 +1,29 @@
 package com.cinema.service.impl;
 
+import com.cinema.annotation.AutoFill;
 import com.cinema.dto.MovieDTO;
+import com.cinema.entity.Movie;
+import com.cinema.enumeration.OperationType;
+import com.cinema.mapper.MovieMapper;
 import com.cinema.service.MovieService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
 public class MovieServiceImpl implements MovieService {
+    @Autowired
+    private MovieMapper movieMapper;
     /**
      * 新增电影
      * @param movieDTO
      */
-    public void save(MovieDTO movieDTO) {
 
+    public void save(MovieDTO movieDTO) {
+        Movie movie = new Movie();
+        BeanUtils.copyProperties(movieDTO, movie);
+        movieMapper.save(movie);
     }
 }

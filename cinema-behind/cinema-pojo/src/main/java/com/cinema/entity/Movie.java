@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
@@ -19,7 +20,7 @@ public class Movie {
     //电影分类id
     private Long categoryId;
     //电影图片
-    private String img;
+    private String image;
     //描述信息
     private String description;
     //出版号
@@ -30,6 +31,8 @@ public class Movie {
     private LocalDateTime releaseTime;
     //状态（0 下映 1 上映中）
     private Integer status;
+    //价格
+    private BigDecimal price;
 
     private LocalDateTime createTime;    // 创建时间（首次录入时间）
     private LocalDateTime updateTime;    // 修改时间
