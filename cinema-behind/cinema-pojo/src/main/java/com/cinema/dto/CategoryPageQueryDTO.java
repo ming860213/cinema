@@ -5,7 +5,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 @Data
-public class CategoryPageQuery implements Serializable {
+public class CategoryPageQueryDTO implements Serializable {
     //页码
     private int page;
 
