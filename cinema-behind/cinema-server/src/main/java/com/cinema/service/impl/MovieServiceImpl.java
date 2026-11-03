@@ -32,7 +32,11 @@ public class MovieServiceImpl implements MovieService {
         movieMapper.save(movie);
     }
 
-    @Override
+    /**
+     * 电影分页查询
+     * @param moviePageQueryDTO
+     * @return
+     */
     public PageResult page(MoviePageQueryDTO moviePageQueryDTO) {
         PageHelper.startPage(moviePageQueryDTO.getPage(),moviePageQueryDTO.getPageSize());
         Page<MovieVO>page=movieMapper.pageQuery(moviePageQueryDTO);
