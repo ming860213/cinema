@@ -5,6 +5,6 @@
 
     <insert id="save">
         insert into movie (name, category_id, price, image, description, publish_number, publish_company, release_time, status, create_time, update_time, create_user, update_user)
-        VALUES (#{name},#{categoryId},#{price},#{img},#{description},#{publishNumber},#{publishCompany},#{releaseTime},#{status},#{createTime},#{updateTime},#{createUser},#{updateUser})
+        VALUES (#{name},#{categoryId},#{price},#{image},#{description},#{publishNumber},#{publishCompany},#{releaseTime},#{status},#{createTime},#{updateTime},#{createUser},#{updateUser})
     </insert>
 </mapper>

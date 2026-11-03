@@ -1,6 +1,8 @@
 package com.cinema.service;
 
 import com.cinema.dto.MovieDTO;
+import com.cinema.dto.MoviePageQueryDTO;
+import com.cinema.result.PageResult;
 
 public interface MovieService {
 
@@ -9,4 +11,11 @@ public interface MovieService {
      * @param movieDTO
      */
     void save(MovieDTO movieDTO);
+
+    /**
+     * 电影分页查询
+     * @param moviePageQueryDTO
+     * @return
+     */
+    PageResult page(MoviePageQueryDTO moviePageQueryDTO);
 }

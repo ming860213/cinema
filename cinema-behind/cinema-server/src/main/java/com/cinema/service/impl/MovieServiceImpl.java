@@ -2,10 +2,13 @@ package com.cinema.service.impl;
 
 import com.cinema.annotation.AutoFill;
 import com.cinema.dto.MovieDTO;
+import com.cinema.dto.MoviePageQueryDTO;
 import com.cinema.entity.Movie;
 import com.cinema.enumeration.OperationType;
 import com.cinema.mapper.MovieMapper;
+import com.cinema.result.PageResult;
 import com.cinema.service.MovieService;
+import com.github.pagehelper.PageHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,5 +28,11 @@ public class MovieServiceImpl implements MovieService {
         Movie movie = new Movie();
         BeanUtils.copyProperties(movieDTO, movie);
         movieMapper.save(movie);
+    }
+
+    @Override
+    public PageResult page(MoviePageQueryDTO moviePageQueryDTO) {
+        PageHelper.startPage(moviePageQueryDTO.getPage(),moviePageQueryDTO.getPageSize());
+        Page<>
     }
 }
