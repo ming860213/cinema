@@ -1,12 +1,10 @@
 package com.cinema.service.impl;
 
-import com.cinema.annotation.AutoFill;
 import com.cinema.constant.MessageConstant;
 import com.cinema.constant.StatusConstant;
 import com.cinema.dto.MovieDTO;
 import com.cinema.dto.MoviePageQueryDTO;
 import com.cinema.entity.Movie;
-import com.cinema.enumeration.OperationType;
 import com.cinema.exception.MovieNotFoundException;
 import com.cinema.mapper.MovieMapper;
 import com.cinema.result.PageResult;
@@ -55,7 +53,7 @@ public class MovieServiceImpl implements MovieService {
      * @return
      */
     public MovieVO getMovieVO(Long id) {
-        MovieVO movieVO=movieMapper.getById(id);
+        MovieVO movieVO=movieMapper.getMovieVOById(id);
         if(movieVO==null){
             throw new MovieNotFoundException(MessageConstant.MOVIE_NOT_FOUND);
         }
@@ -84,6 +82,27 @@ public class MovieServiceImpl implements MovieService {
          //TODO scheduleMaooer搜索，有则抛异常，无就删
 
         movieMapper.deleteBatch(ids);
+    }
+
+    /**
+     * 上映或下映电影
+     * @param status
+     * @param id
+     */
+    @Transactional
+    public void startOrStop(Integer status, Long id) {
+        Movie beforeMovie=movieMapper.getMovieById(id);
+        Movie movie=Movie.builder()
+                .status(status)
+                .id(id)
+                .build();
+        if(beforeMovie==null){
+            throw new MovieNotFoundException(MessageConstant.MOVIE_NOT_FOUND);
+        }
+        movieMapper.update(movie);
+        if(movie.getStatus()==StatusConstant.DISABLE){
+            //TODO schedule表中后面排片的场次全部取消
+        }
     }
 
 

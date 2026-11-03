@@ -40,4 +40,11 @@ public interface MovieService {
      * @param ids
      */
     void deleteMovie(List<Long> ids);
+
+    /**
+     * 上映或下映电影
+     * @param status
+     * @param id
+     */
+    void startOrStop(Integer status, Long id);
 }

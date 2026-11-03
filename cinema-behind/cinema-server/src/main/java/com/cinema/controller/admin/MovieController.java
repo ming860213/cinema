@@ -77,10 +77,22 @@ public class MovieController {
         return Result.success();
     }
 
+    /**
+     * 删除电影
+     * @param ids
+     * @return
+     */
     @DeleteMapping
     @ApiOperation(value = "删除电影")
     public Result deleteMovie(List<Long> ids) {
         movieService.deleteMovie(ids);
+        return Result.success();
+    }
+
+    @PostMapping("/status/{status}")
+    @ApiOperation(value = "上映/下映电影")
+    public Result startOrStop(@PathVariable Integer status,Long id) {
+        movieService.startOrStop(status,id);
         return Result.success();
     }
 }

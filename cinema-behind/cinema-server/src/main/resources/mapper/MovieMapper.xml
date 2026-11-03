@@ -36,7 +36,7 @@
             <if test="name !=null">and m.name like concat('%','#{name}','%')</if>
         </where>
     </select>
-    <select id="getById" resultType="com.cinema.vo.MovieVO">
+    <select id="getMovieVOById" resultType="com.cinema.vo.MovieVO">
         select m.*,c.name as categoryName from movie m left join  category c on  m.category_id=c.id
         <where>
             m.id=#{id}

@@ -7,6 +7,7 @@ import com.cinema.enumeration.OperationType;
 import com.cinema.vo.MovieVO;
 import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -31,7 +32,7 @@ public interface MovieMapper {
      * @param id
      * @return
      */
-    MovieVO getById(Long id);
+    MovieVO getMovieVOById(Long id);
 
     /**
      * 修改电影
@@ -45,4 +46,12 @@ public interface MovieMapper {
      * @param ids
      */
     void deleteBatch(List<Long> ids);
+
+    /**
+     * 通过id查询电影
+     * @param id
+     * @return
+     */
+    @Select("select * from movie where id=#{id}")
+    Movie getMovieById(Long id);
 }
