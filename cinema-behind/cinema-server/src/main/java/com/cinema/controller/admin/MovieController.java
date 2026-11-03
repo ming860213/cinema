@@ -15,6 +15,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController("adminMovieController")
 @RequestMapping("/admin/movie")
 @Api(tags = "电影相关接口")
@@ -72,9 +74,13 @@ public class MovieController {
     @ApiOperation(value = "修改电影")
     public Result updateMovie(@RequestBody MovieDTO movieDTO) {
         movieService.update(movieDTO);
-        if(movieDTO.getStatus()== StatusConstant.DISABLE){
-            //TODO自动取消未开场的排片
-        }
+        return Result.success();
+    }
+
+    @DeleteMapping
+    @ApiOperation(value = "删除电影")
+    public Result deleteMovie(List<Long> ids) {
+        movieService.deleteMovie(ids);
         return Result.success();
     }
 }

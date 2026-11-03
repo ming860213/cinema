@@ -5,6 +5,8 @@ import com.cinema.dto.MoviePageQueryDTO;
 import com.cinema.result.PageResult;
 import com.cinema.vo.MovieVO;
 
+import java.util.List;
+
 public interface MovieService {
 
     /**
@@ -32,4 +34,10 @@ public interface MovieService {
      * @param movieDTO
      */
     void update(MovieDTO movieDTO);
+
+    /**
+     * 删除电影
+     * @param ids
+     */
+    void deleteMovie(List<Long> ids);
 }

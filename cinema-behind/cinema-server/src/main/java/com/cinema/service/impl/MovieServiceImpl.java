@@ -2,6 +2,7 @@ package com.cinema.service.impl;
 
 import com.cinema.annotation.AutoFill;
 import com.cinema.constant.MessageConstant;
+import com.cinema.constant.StatusConstant;
 import com.cinema.dto.MovieDTO;
 import com.cinema.dto.MoviePageQueryDTO;
 import com.cinema.entity.Movie;
@@ -17,6 +18,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Slf4j
 @Service
@@ -65,6 +68,21 @@ public class MovieServiceImpl implements MovieService {
     public void update(MovieDTO movieDTO) {
         Movie movie = new Movie();
         BeanUtils.copyProperties(movieDTO, movie);
+        if(movieDTO.getStatus()== StatusConstant.DISABLE){
+            //TODO自动取消未开场的排片
+        }
         movieMapper.update(movie);
     }
+
+    /**
+     * 删除电影
+     * @param ids
+     */
+    public void deleteMovie(List<Long> ids) {
+         for(Long id:ids){
+
+         }
+    }
+
+
 }
