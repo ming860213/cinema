@@ -35,5 +35,6 @@ public interface MovieMapper {
      * 修改电影
      * @param movie
      */
+    @AutoFill(OperationType.UPDATE)
     void update(Movie movie);
 }
