@@ -89,6 +89,12 @@ public class MovieController {
         return Result.success();
     }
 
+    /**
+     * 上映或下映电影
+     * @param status
+     * @param id
+     * @return
+     */
     @PostMapping("/status/{status}")
     @ApiOperation(value = "上映/下映电影")
     public Result startOrStop(@PathVariable Integer status,Long id) {
