@@ -79,9 +79,7 @@ public class MovieServiceImpl implements MovieService {
      * @param ids
      */
     public void deleteMovie(List<Long> ids) {
-         for(Long id:ids){
-
-         }
+         //TODO scheduleMaooer搜索，有则抛异常，无就删
     }
 
 
