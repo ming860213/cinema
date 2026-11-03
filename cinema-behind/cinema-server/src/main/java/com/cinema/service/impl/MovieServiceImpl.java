@@ -18,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -65,6 +66,7 @@ public class MovieServiceImpl implements MovieService {
      * 修改电影
      * @param movieDTO
      */
+    @Transactional
     public void update(MovieDTO movieDTO) {
         Movie movie = new Movie();
         BeanUtils.copyProperties(movieDTO, movie);
@@ -80,6 +82,8 @@ public class MovieServiceImpl implements MovieService {
      */
     public void deleteMovie(List<Long> ids) {
          //TODO scheduleMaooer搜索，有则抛异常，无就删
+
+        movieMapper.deleteBatch(ids);
     }
 
 

@@ -8,6 +8,8 @@ import com.cinema.vo.MovieVO;
 import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 @Mapper
 public interface MovieMapper {
     /**
@@ -37,4 +39,10 @@ public interface MovieMapper {
      */
     @AutoFill(OperationType.UPDATE)
     void update(Movie movie);
+
+    /**
+     * 删除电影
+     * @param ids
+     */
+    void deleteBatch(List<Long> ids);
 }
