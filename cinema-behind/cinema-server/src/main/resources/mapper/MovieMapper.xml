@@ -25,11 +25,8 @@
         where id=#{id}
     </update>
     <delete id="deleteBatch">
-        delete from movie <where>
-        <foreach collection="ids" item="id">
-            id=#{id}
-        </foreach>
-    </where>
+        delete from movie where id in
+        <foreach collection="ids" item="id">#{id}</foreach>
     </delete>
     <select id="pageQuery" resultType="com.cinema.vo.MovieVO">
         select m.*,c.name as categoryName from movie m left join  category c on  m.category_id=c.id
