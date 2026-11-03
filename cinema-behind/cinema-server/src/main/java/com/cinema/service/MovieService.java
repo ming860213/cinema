@@ -3,6 +3,7 @@ package com.cinema.service;
 import com.cinema.dto.MovieDTO;
 import com.cinema.dto.MoviePageQueryDTO;
 import com.cinema.result.PageResult;
+import com.cinema.vo.MovieVO;
 
 public interface MovieService {
 
@@ -18,4 +19,11 @@ public interface MovieService {
      * @return
      */
     PageResult page(MoviePageQueryDTO moviePageQueryDTO);
+
+    /**
+     * 查询电影详情
+     * @param id
+     * @return
+     */
+    MovieVO getMovieVO(Long id);
 }

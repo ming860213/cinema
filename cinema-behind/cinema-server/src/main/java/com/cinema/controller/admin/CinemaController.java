@@ -31,6 +31,10 @@ public class CinemaController {
         return  Result.success();
     }
 
+    /**
+     * 获取影院营业状态
+     * @return
+     */
     @GetMapping("/status")
     @ApiOperation(value = "获取影院营业状态")
     public Result<Integer> getStatus() {

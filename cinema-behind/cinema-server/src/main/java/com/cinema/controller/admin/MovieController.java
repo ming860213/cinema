@@ -6,6 +6,7 @@ import com.cinema.entity.Movie;
 import com.cinema.result.PageResult;
 import com.cinema.result.Result;
 import com.cinema.service.MovieService;
+import com.cinema.vo.MovieVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
@@ -44,5 +45,17 @@ public class MovieController {
     public Result<PageResult>pageQuery(MoviePageQueryDTO moviePageQueryDTO) {
         PageResult pageResult =movieService.page(moviePageQueryDTO);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 查询电影详情
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    @ApiOperation(value = "查询电影详情")
+    public Result<MovieVO> getMovieVO(@PathVariable Long id) {
+        MovieVO movieVO=movieService.getMovieVO(id);
+        return Result.success(movieVO);
     }
 }

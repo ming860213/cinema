@@ -1,10 +1,12 @@
 package com.cinema.service.impl;
 
 import com.cinema.annotation.AutoFill;
+import com.cinema.constant.MessageConstant;
 import com.cinema.dto.MovieDTO;
 import com.cinema.dto.MoviePageQueryDTO;
 import com.cinema.entity.Movie;
 import com.cinema.enumeration.OperationType;
+import com.cinema.exception.MovieNotFoundException;
 import com.cinema.mapper.MovieMapper;
 import com.cinema.result.PageResult;
 import com.cinema.service.MovieService;
@@ -41,5 +43,18 @@ public class MovieServiceImpl implements MovieService {
         PageHelper.startPage(moviePageQueryDTO.getPage(),moviePageQueryDTO.getPageSize());
         Page<MovieVO>page=movieMapper.pageQuery(moviePageQueryDTO);
         return new PageResult(page.getTotal(),page.getResult());
+    }
+
+    /**
+     * 查询电影详情
+     * @param id
+     * @return
+     */
+    public MovieVO getMovieVO(Long id) {
+        MovieVO movieVO=movieMapper.getById(id);
+        if(movieVO==null){
+            throw new MovieNotFoundException(MessageConstant.MOVIE_NOT_FOUND);
+        }
+        return movieVO;
     }
 }

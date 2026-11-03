@@ -23,4 +23,11 @@ public interface MovieMapper {
      * @return
      */
     Page<MovieVO> pageQuery(MoviePageQueryDTO moviePageQueryDTO);
+
+    /**
+     * 查询电影详情
+     * @param id
+     * @return
+     */
+    MovieVO getById(Long id);
 }
