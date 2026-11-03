@@ -1,5 +1,6 @@
 package com.cinema.controller.admin;
 
+import com.cinema.constant.StatusConstant;
 import com.cinema.dto.MovieDTO;
 import com.cinema.dto.MoviePageQueryDTO;
 import com.cinema.entity.Movie;
@@ -71,6 +72,9 @@ public class MovieController {
     @ApiOperation(value = "修改电影")
     public Result updateMovie(@RequestBody MovieDTO movieDTO) {
         movieService.update(movieDTO);
+        if(movieDTO.getStatus()== StatusConstant.DISABLE){
+            //TODO自动取消未开场的排片
+        }
         return Result.success();
     }
 }
