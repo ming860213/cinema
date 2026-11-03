@@ -30,4 +30,10 @@ public interface MovieMapper {
      * @return
      */
     MovieVO getById(Long id);
+
+    /**
+     * 修改电影
+     * @param movie
+     */
+    void update(Movie movie);
 }

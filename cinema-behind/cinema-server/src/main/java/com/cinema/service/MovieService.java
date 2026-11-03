@@ -26,4 +26,10 @@ public interface MovieService {
      * @return
      */
     MovieVO getMovieVO(Long id);
+
+    /**
+     * 修改电影
+     * @param movieDTO
+     */
+    void update(MovieDTO movieDTO);
 }

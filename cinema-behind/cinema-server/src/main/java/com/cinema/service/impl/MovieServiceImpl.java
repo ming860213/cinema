@@ -57,4 +57,14 @@ public class MovieServiceImpl implements MovieService {
         }
         return movieVO;
     }
+
+    /**
+     * 修改电影
+     * @param movieDTO
+     */
+    public void update(MovieDTO movieDTO) {
+        Movie movie = new Movie();
+        BeanUtils.copyProperties(movieDTO, movie);
+        movieMapper.update(movie);
+    }
 }

@@ -61,4 +61,16 @@ public class MovieController {
         MovieVO movieVO=movieService.getMovieVO(id);
         return Result.success(movieVO);
     }
+
+    /**
+     * 修改电影
+     * @param movieDTO
+     * @return
+     */
+    @PutMapping
+    @ApiOperation(value = "修改电影")
+    public Result updateMovie(@RequestBody MovieDTO movieDTO) {
+        movieService.update(movieDTO);
+        return Result.success();
+    }
 }
