@@ -20,6 +20,7 @@
             <if test="publishNumber !=null">and publish_number=#{publishNumber}</if>
             <if test="releaseTime !=null">and release_time=#{releaseTime} </if>
         </set>
+        where id=#{id}
     </update>
     <select id="pageQuery" resultType="com.cinema.vo.MovieVO">
         select m.*,c.name as categoryName from movie m left join  category c on  m.category_id=c.id
