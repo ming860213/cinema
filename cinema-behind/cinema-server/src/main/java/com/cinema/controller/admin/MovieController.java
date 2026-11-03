@@ -101,4 +101,16 @@ public class MovieController {
         movieService.startOrStop(status,id);
         return Result.success();
     }
+
+    /**
+     * 查询上映中的影片
+     * @param movieDTO
+     * @return
+     */
+    @GetMapping("/list")
+    @ApiOperation(value = "查询上映中的影片")
+    public Result<List<MovieVO>> getMovieOnStatus(@RequestBody MovieDTO movieDTO) {
+        List<MovieVO>movieVOList=movieService.getMovieList(movieDTO);
+        return Result.success(movieVOList);
+    }
 }
