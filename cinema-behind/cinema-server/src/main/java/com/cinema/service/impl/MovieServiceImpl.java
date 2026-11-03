@@ -8,6 +8,8 @@ import com.cinema.enumeration.OperationType;
 import com.cinema.mapper.MovieMapper;
 import com.cinema.result.PageResult;
 import com.cinema.service.MovieService;
+import com.cinema.vo.MovieVO;
+import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -33,6 +35,7 @@ public class MovieServiceImpl implements MovieService {
     @Override
     public PageResult page(MoviePageQueryDTO moviePageQueryDTO) {
         PageHelper.startPage(moviePageQueryDTO.getPage(),moviePageQueryDTO.getPageSize());
-        Page<>
+        Page<MovieVO>page=movieMapper.pageQuery(moviePageQueryDTO);
+        return new PageResult(page.getTotal(),page.getResult());
     }
 }
