@@ -31,6 +31,7 @@ public class MovieController {
     @PostMapping
     @ApiOperation(value = "新增电影")
     public Result saveMovie(@RequestBody MovieDTO movieDTO) {
+        log.info("新增电影：{}",movieDTO);
         movieService.save(movieDTO);
         return Result.success();
     }
@@ -43,6 +44,7 @@ public class MovieController {
     @GetMapping("/page")
     @ApiOperation(value = "分页查询电影")
     public Result<PageResult>pageQuery(MoviePageQueryDTO moviePageQueryDTO) {
+        log.info("分页查询：{}",moviePageQueryDTO);
         PageResult pageResult =movieService.page(moviePageQueryDTO);
         return Result.success(pageResult);
     }
@@ -55,6 +57,7 @@ public class MovieController {
     @GetMapping("/{id}")
     @ApiOperation(value = "查询电影详情")
     public Result<MovieVO> getMovieVO(@PathVariable Long id) {
+        log.info("查询电影详情：{}",id);
         MovieVO movieVO=movieService.getMovieVO(id);
         return Result.success(movieVO);
     }
