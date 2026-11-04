@@ -54,4 +54,11 @@ public interface MovieMapper {
      */
     @Select("select * from movie where id=#{id}")
     Movie getMovieById(Long id);
+
+    /**
+     * 查询上映中电影
+     * @param movie
+     * @return
+     */
+    List<MovieVO> getMovieVOList(Movie movie);
 }

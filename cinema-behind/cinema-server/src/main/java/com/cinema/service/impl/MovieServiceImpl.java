@@ -105,5 +105,25 @@ public class MovieServiceImpl implements MovieService {
         }
     }
 
+    /**
+     * 查询上映中的电影
+     * @param movieDTO
+     * @return
+     */
+    public List<MovieVO> getMovieList(MovieDTO movieDTO) {
+        Movie movie = Movie.builder()
+                .status(StatusConstant.ENABLE)
+                .build();
+        if(movieDTO.getCategoryId()!=null){
+            movie.setCategoryId(movieDTO.getCategoryId());
+        }
+        //传movie对象查数据库
+        List<MovieVO>movieVOList=movieMapper.getMovieVOList(movie);
+        if(movieVOList==null){
+            throw new MovieNotFoundException(MessageConstant.MOVIE_NOT_STATUS_ENABLE);
+        }
+        return movieVOList;
+    }
+
 
 }

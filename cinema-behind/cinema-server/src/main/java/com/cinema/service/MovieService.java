@@ -47,4 +47,11 @@ public interface MovieService {
      * @param id
      */
     void startOrStop(Integer status, Long id);
+
+    /**
+     * 查询上映中的电影
+     * @param movieDTO
+     * @return
+     */
+    List<MovieVO> getMovieList(MovieDTO movieDTO);
 }

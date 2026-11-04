@@ -42,4 +42,10 @@
             m.id=#{id}
         </where>
     </select>
+    <select id="getMovieVOList" resultType="com.cinema.vo.MovieVO">
+        select * from movie <where>
+        <if test="categoryId !=null">category_id=#{categoryId}</if>
+        <if test="status !=null">status=#{status}</if>
+    </where>
+    </select>
 </mapper>
