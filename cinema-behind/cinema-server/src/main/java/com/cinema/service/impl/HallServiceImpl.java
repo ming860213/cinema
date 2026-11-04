@@ -1,5 +1,7 @@
 package com.cinema.service.impl;
 
+import com.cinema.constant.StatusConstant;
+import com.cinema.constant.TypeConstant;
 import com.cinema.context.BaseContext;
 import com.cinema.dto.HallDTO;
 import com.cinema.entity.Hall;
@@ -47,8 +49,8 @@ public class HallServiceImpl implements HallService {
                         .rowNum(row)
                         .colNum(col)
                         .seatName(row + "排" + col + "座")
-                        .type(1)          // 普通座
-                        .status(1)        // 启用
+                        .type(TypeConstant.NORMAL)          // 普通座
+                        .status(StatusConstant.ENABLE)        // 启用
                         .createUser(currentId)
                         .updateUser(currentId)
                         .build();
