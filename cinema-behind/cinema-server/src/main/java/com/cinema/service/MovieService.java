@@ -54,4 +54,11 @@ public interface MovieService {
      * @return
      */
     List<MovieVO> getMovieList(MovieDTO movieDTO);
+
+    /**
+     * 查询所有电影
+     * @param movieDTO
+     * @return
+     */
+    List<MovieVO> getAllMovie(MovieDTO movieDTO);
 }

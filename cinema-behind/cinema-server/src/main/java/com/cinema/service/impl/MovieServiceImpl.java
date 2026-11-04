@@ -125,5 +125,17 @@ public class MovieServiceImpl implements MovieService {
         return movieVOList;
     }
 
+    /**
+     * 查询所有电影
+     * @param movieDTO
+     * @return
+     */
+    public List<MovieVO> getAllMovie(MovieDTO movieDTO) {
+        List<MovieVO>movieVOList=movieMapper.getAllMovieVO();
+        if(movieVOList==null){
+
+        }
+    }
+
 
 }

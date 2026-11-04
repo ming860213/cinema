@@ -6,6 +6,7 @@ import com.cinema.entity.Movie;
 import com.cinema.enumeration.OperationType;
 import com.cinema.vo.MovieVO;
 import com.github.pagehelper.Page;
+import org.apache.ibatis.annotations.MapKey;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -61,4 +62,13 @@ public interface MovieMapper {
      * @return
      */
     List<MovieVO> getMovieVOList(Movie movie);
+
+    /**
+     * 搜索所有电影
+     * @return
+     */
+    //索引注解
+    @MapKey("id")
+    @Select("select * from movie")
+    List<MovieVO> getAllMovieVO();
 }
