@@ -47,5 +47,6 @@
         <if test="categoryId !=null">category_id=#{categoryId}</if>
         <if test="status !=null">status=#{status}</if>
     </where>
+        order by release_time desc
     </select>
 </mapper>
