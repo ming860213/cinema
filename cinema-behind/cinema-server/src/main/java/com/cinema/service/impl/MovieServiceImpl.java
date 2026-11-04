@@ -120,7 +120,7 @@ public class MovieServiceImpl implements MovieService {
         //传movie对象查数据库
         List<MovieVO>movieVOList=movieMapper.getMovieVOList(movie);
         if(movieVOList==null){
-            throw new MovieNotFoundException(MessageConstant.MOVIE_NOT_STATUS_ENABLE);
+            throw new MovieNotFoundException(MessageConstant.MOVIE_NOT_ON_REALSE);
         }
         return movieVOList;
     }
