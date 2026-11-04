@@ -1,25 +1,60 @@
 package com.cinema.service.impl;
 
+import com.cinema.context.BaseContext;
 import com.cinema.dto.HallDTO;
 import com.cinema.entity.Hall;
+import com.cinema.entity.Seat;
 import com.cinema.mapper.HallMapper;
+import com.cinema.mapper.SeatMapper;
 import com.cinema.service.HallService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class HallServiceImpl implements HallService {
     @Autowired
     private HallMapper hallMapper;
+
+    @Autowired
+    private SeatMapper seatMapper;
+
     /**
-     * 新增影厅
+     * 新增影厅（同时生成座位）
      * @param hallDTO
      */
+    @Transactional
     public void insertHall(HallDTO hallDTO) {
         Hall hall = new Hall();
         BeanUtils.copyProperties(hallDTO, hall);
-        HallMapper.insert(hall);
-        //TODO座位表生成
+        hallMapper.insert(hall);
+
+        // 按 排数 × 每排座位数 批量生成座位
+        LocalDateTime now = LocalDateTime.now();
+        Long currentId = BaseContext.getCurrentId();
+        List<Seat> seats = new ArrayList<>();
+        Integer rowCount = hall.getRowCount();
+        Integer colCount = hall.getColCount();
+        for (int row = 1; row <= rowCount; row++) {
+            for (int col = 1; col <= colCount; col++) {
+                Seat seat = Seat.builder()
+                        .hallId(hall.getId())
+                        .rowNum(row)
+                        .colNum(col)
+                        .seatName(row + "排" + col + "座")
+                        .type(1)          // 普通座
+                        .status(1)        // 启用
+                        .createUser(currentId)
+                        .updateUser(currentId)
+                        .build();
+                seats.add(seat);
+            }
+        }
+        seatMapper.insertBatch(seats);
     }
 }
