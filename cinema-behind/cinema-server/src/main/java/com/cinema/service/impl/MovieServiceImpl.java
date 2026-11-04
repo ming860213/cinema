@@ -133,8 +133,9 @@ public class MovieServiceImpl implements MovieService {
     public List<MovieVO> getAllMovie(MovieDTO movieDTO) {
         List<MovieVO>movieVOList=movieMapper.getAllMovieVO();
         if(movieVOList==null){
-
+            throw new MovieNotFoundException(MessageConstant.MOVIE_NOT_FOUND);
         }
+        return movieVOList;
     }
 
 
