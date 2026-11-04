@@ -67,8 +67,5 @@ public interface MovieMapper {
      * 搜索所有电影
      * @return
      */
-    //索引注解
-    @MapKey("id")
-    @Select("select * from movie")
     List<MovieVO> getAllMovieVO();
 }

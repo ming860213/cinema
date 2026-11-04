@@ -43,10 +43,14 @@
         </where>
     </select>
     <select id="getMovieVOList" resultType="com.cinema.vo.MovieVO">
-        select * from movie <where>
+        select m.*,c.name categoryName from movie m left join category c on m.category_id = c.id<where>
         <if test="categoryId !=null">category_id=#{categoryId}</if>
         <if test="status !=null">status=#{status}</if>
     </where>
         order by release_time desc
+    </select>
+    <select id="getAllMovieVO" resultType="com.cinema.vo.MovieVO">
+        select m.*,c.name categoryName from movie m left join category c on m.category_id=c.id
+        order by create_time desc
     </select>
 </mapper>
