@@ -86,4 +86,17 @@ public class HallController {
         hallService.deleteHalls(ids);
         return Result.success();
     }
+
+    /**
+     * 启用或停用影厅
+     * @param status
+     * @param id
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation(value = "启用或停用影厅")
+    public Result startOrStopHall(@PathVariable Integer status,Long id){
+        hallService.startOrStopHall(status,id);
+        return Result.success();
+    }
 }

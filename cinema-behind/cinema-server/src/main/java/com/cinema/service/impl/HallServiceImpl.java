@@ -11,6 +11,7 @@ import com.cinema.entity.Schedule;
 import com.cinema.entity.Seat;
 import com.cinema.exception.BaseException;
 import com.cinema.mapper.HallMapper;
+import com.cinema.mapper.ScheduleMapper;
 import com.cinema.mapper.SeatMapper;
 import com.cinema.result.PageResult;
 import com.cinema.service.HallService;
@@ -33,6 +34,8 @@ public class HallServiceImpl implements HallService {
 
     @Autowired
     private SeatMapper seatMapper;
+    @Autowired
+    private ScheduleMapper scheduleMapper;
 
     /**
      * 新增影厅（同时生成座位）
@@ -110,6 +113,32 @@ public class HallServiceImpl implements HallService {
         for (Long id:ids){
             seatMapper.deleteByHallId(id);
         }
+    }
+
+    /**
+     * 启用或停用影厅
+     * @param status
+     * @param id
+     */
+    public void startOrStopHall(Integer status, Long id) {
+        Hall hall=Hall.builder()
+                .id(id)
+                .status(status)
+                .build();
+        if(status.equals(StatusConstant.DISABLE)){
+            //排片表搜，若有正在进行中的电影，则抛异常，若没有则取消后续未开场的电影
+            int count=scheduleMapper.countOnScheduled(id);
+            if(count>0){
+                throw new BaseException(MessageConstant.HALL_MOVIE_ON_SCHEDULED);
+            }
+            Schedule schedule=Schedule.builder()
+                            .hallId(id)
+                            .status(status)
+                            .build();
+            //beginTime去比较现在时间，>则将状态改掉
+            scheduleMapper.update(schedule,LocalDateTime.now());
+        }
+        hallMapper.update(hall);
     }
 
     /**

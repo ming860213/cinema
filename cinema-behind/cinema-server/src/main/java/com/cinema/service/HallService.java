@@ -39,4 +39,11 @@ public interface HallService {
      * @param ids
      */
     void deleteHalls(List<Long> ids);
+
+    /**
+     * 启用或停用影厅
+     * @param status
+     * @param id
+     */
+    void startOrStopHall(Integer status, Long id);
 }
