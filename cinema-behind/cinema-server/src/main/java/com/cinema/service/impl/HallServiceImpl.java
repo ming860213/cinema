@@ -4,11 +4,16 @@ import com.cinema.constant.StatusConstant;
 import com.cinema.constant.TypeConstant;
 import com.cinema.context.BaseContext;
 import com.cinema.dto.HallDTO;
+import com.cinema.dto.HallPageQueryDTO;
 import com.cinema.entity.Hall;
 import com.cinema.entity.Seat;
 import com.cinema.mapper.HallMapper;
 import com.cinema.mapper.SeatMapper;
+import com.cinema.result.PageResult;
 import com.cinema.service.HallService;
+import com.cinema.vo.HallVO;
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -37,6 +42,22 @@ public class HallServiceImpl implements HallService {
         hallMapper.insert(hall);
 
         // 按 排数 × 每排座位数 批量生成座位
+        List<Seat> seats = getSeats(hall);
+        seatMapper.insertBatch(seats);
+    }
+
+    /**
+     *
+     * @param hallPageQueryDTO
+     * @return
+     */
+    public PageResult pageQuery(HallPageQueryDTO hallPageQueryDTO) {
+        PageHelper.startPage(hallPageQueryDTO.getPage(),hallPageQueryDTO.getPageSize());
+        Page<HallVO>page=hallMapper.pageQuery(hallPageQueryDTO);
+        return new PageResult(page.getTotal(),page.getResult());
+    }
+
+    private List<Seat> getSeats(Hall hall){
         LocalDateTime now = LocalDateTime.now();
         Long currentId = BaseContext.getCurrentId();
         List<Seat> seats = new ArrayList<>();
@@ -60,6 +81,6 @@ public class HallServiceImpl implements HallService {
                 seats.add(seat);
             }
         }
-        seatMapper.insertBatch(seats);
+        return seats;
     }
 }

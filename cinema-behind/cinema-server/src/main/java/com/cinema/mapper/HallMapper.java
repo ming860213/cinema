@@ -1,8 +1,11 @@
 package com.cinema.mapper;
 
 import com.cinema.annotation.AutoFill;
+import com.cinema.dto.HallPageQueryDTO;
 import com.cinema.entity.Hall;
 import com.cinema.enumeration.OperationType;
+import com.cinema.vo.HallVO;
+import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
@@ -13,4 +16,11 @@ public interface HallMapper {
      */
     @AutoFill(value = OperationType.INSERT)
     void insert(Hall hall);
+
+    /**
+     * 影厅分页查询
+     * @param hallPageQueryDTO
+     * @return
+     */
+    Page<HallVO> pageQuery(HallPageQueryDTO hallPageQueryDTO);
 }

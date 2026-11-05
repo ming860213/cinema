@@ -1,14 +1,16 @@
 package com.cinema.controller.admin;
 
 import com.cinema.dto.HallDTO;
+import com.cinema.dto.HallPageQueryDTO;
 import com.cinema.entity.Movie;
+import com.cinema.result.PageResult;
 import com.cinema.result.Result;
 import com.cinema.service.HallService;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController("adminHallController")
 @RequestMapping("/admin/hall")
@@ -18,8 +20,28 @@ public class HallController {
     @Autowired
     private HallService hallService;
 
+    /**
+     * 新增影厅
+     * @param hallDTO
+     * @return
+     */
+    @PostMapping
+    @ApiOperation(value = "新增影厅")
     public Result insertHall(HallDTO hallDTO) {
         hallService.insertHall(hallDTO);
         return Result.success();
+    }
+
+    /**
+     * 影厅分页查询
+     * @param hallPageQueryDTO
+     * @return
+     */
+    @GetMapping("/page")
+    @ApiOperation(value = "影厅分页查询")
+    public Result<PageResult>pageQuery(@RequestBody HallPageQueryDTO hallPageQueryDTO){
+        log.info("影厅分页查询：{}",hallPageQueryDTO);
+        PageResult pageResult = hallService.pageQuery(hallPageQueryDTO);
+        return Result.success(pageResult);
     }
 }
