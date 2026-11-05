@@ -79,6 +79,7 @@ public class HallServiceImpl implements HallService {
      * 修改影厅
      * @param hallDTO
      */
+    @Transactional
     public void update(HallDTO hallDTO) {
         Hall hall = new Hall();
         BeanUtils.copyProperties(hallDTO, hall);
