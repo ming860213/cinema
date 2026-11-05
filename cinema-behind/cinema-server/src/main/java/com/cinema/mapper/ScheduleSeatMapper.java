@@ -1,0 +1,59 @@
+package com.cinema.mapper;
+
+import com.cinema.vo.ScheduleSeatVO;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Mapper
+public interface ScheduleSeatMapper {
+
+    /**
+     * 按影厅生成场次座位库存（排片创建时调用）
+     * @param scheduleId 场次id
+     * @param hallId 影厅id
+     */
+    void insertByHallId(@Param("scheduleId") Long scheduleId, @Param("hallId") Long hallId);
+
+    /**
+     * 查询场次座位图
+     * @param scheduleId 场次id
+     * @return 场次座位列表
+     */
+    List<ScheduleSeatVO> listByScheduleId(Long scheduleId);
+
+    /**
+     * 锁定单个座位（仅空闲可锁，影响行数为 1 表示锁定成功）
+     * @param scheduleId 场次id
+     * @param seatId 座位id
+     * @param orderId 订单id
+     * @param lockExpireTime 锁定超时时间
+     * @return 影响行数
+     */
+    int lockSeat(@Param("scheduleId") Long scheduleId,
+                 @Param("seatId") Long seatId,
+                 @Param("orderId") Long orderId,
+                 @Param("lockExpireTime") LocalDateTime lockExpireTime);
+
+    /**
+     * 按订单释放锁定的座位（取消订单或支付超时）
+     * @param orderId 订单id
+     * @return 影响行数
+     */
+    int releaseByOrderId(Long orderId);
+
+    /**
+     * 按订单将锁定座位标记为已售（支付成功）
+     * @param orderId 订单id
+     * @return 影响行数
+     */
+    int markSoldByOrderId(Long orderId);
+
+    /**
+     * 释放所有已超时未支付的锁定座位
+     * @return 影响行数
+     */
+    int releaseExpired();
+}
