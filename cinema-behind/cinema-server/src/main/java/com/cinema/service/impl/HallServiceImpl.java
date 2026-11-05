@@ -42,10 +42,11 @@ public class HallServiceImpl implements HallService {
         List<Seat> seats = new ArrayList<>();
         Integer rowCount = hall.getRowCount();
         Integer colCount = hall.getColCount();
+        Long hallId = hall.getId();
         for (int row = 1; row <= rowCount; row++) {
             for (int col = 1; col <= colCount; col++) {
                 Seat seat = Seat.builder()
-                        .hallId(hall.getId())
+                        .hallId(hallId)
                         .rowNum(row)
                         .colNum(col)
                         .seatName(row + "排" + col + "座")
@@ -53,6 +54,8 @@ public class HallServiceImpl implements HallService {
                         .status(StatusConstant.ENABLE)        // 启用
                         .createUser(currentId)
                         .updateUser(currentId)
+                        .createTime(now)
+                        .updateTime(now)
                         .build();
                 seats.add(seat);
             }
