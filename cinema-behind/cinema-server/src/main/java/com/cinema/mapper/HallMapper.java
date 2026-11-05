@@ -52,4 +52,10 @@ public interface HallMapper {
      * @return
      */
     List<HallVO> getAllHall(Hall hall);
+
+    /**
+     * 将传入的请求上锁
+     * @param hallId
+     */
+    void lockById(Long hallId);
 }
