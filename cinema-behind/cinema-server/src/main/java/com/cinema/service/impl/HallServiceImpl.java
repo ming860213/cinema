@@ -87,7 +87,7 @@ public class HallServiceImpl implements HallService {
         Hall hall = new Hall();
         BeanUtils.copyProperties(hallDTO, hall);
         Hall beforeHall=hallMapper.getById(hall.getId());
-        //通过排片表与现在时间进行搜索，如果存在数据，则保持座位表不变（end_time>now and status==1）
+        //通过排片表与现在时间进行搜索，如果存在数据，则保持座位表不变（end_time>now and status==1）TODO
         Schedule schedule=scheduleMapper.getIfScheduled(hall.getId(),LocalDateTime.now());
         if(schedule !=null){
         throw new BaseException(MessageConstant.HALL_MOVIE_ON_SCHEDULED);
@@ -104,7 +104,7 @@ public class HallServiceImpl implements HallService {
      */
     @Transactional
     public void deleteHalls(List<Long> ids) {
-        //查询所有排片条数
+        //查询所有排片条数TODO
         int count=scheduleMapper.getCountByIds(ids);
         if(count>0){
             throw new BaseException(MessageConstant.HALL_MOVIE_ON_SCHEDULED);
@@ -126,7 +126,7 @@ public class HallServiceImpl implements HallService {
                 .status(status)
                 .build();
         if(status.equals(StatusConstant.DISABLE)){
-            //排片表搜，若有正在进行中的电影，则抛异常，若没有则取消后续未开场的电影
+            //排片表搜，若有正在进行中的电影，则抛异常，若没有则取消后续未开场的电影TODO
             int count=scheduleMapper.countOnScheduled(id);
             if(count>0){
                 throw new BaseException(MessageConstant.HALL_MOVIE_ON_SCHEDULED);
@@ -135,7 +135,7 @@ public class HallServiceImpl implements HallService {
                             .hallId(id)
                             .status(status)
                             .build();
-            //beginTime去比较现在时间，>则将状态改掉
+            //beginTime去比较现在时间，>则将状态改掉TODO
             scheduleMapper.update(schedule,LocalDateTime.now());
         }
         hallMapper.update(hall);

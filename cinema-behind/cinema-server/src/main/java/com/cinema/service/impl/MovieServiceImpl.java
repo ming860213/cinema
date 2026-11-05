@@ -7,8 +7,10 @@ import com.cinema.dto.MoviePageQueryDTO;
 import com.cinema.entity.Movie;
 import com.cinema.exception.MovieNotFoundException;
 import com.cinema.mapper.MovieMapper;
+import com.cinema.mapper.ScheduleMapper;
 import com.cinema.result.PageResult;
 import com.cinema.service.MovieService;
+import com.cinema.service.ScheduleService;
 import com.cinema.vo.MovieVO;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -25,6 +27,9 @@ import java.util.List;
 public class MovieServiceImpl implements MovieService {
     @Autowired
     private MovieMapper movieMapper;
+    @Autowired
+    private ScheduleMapper scheduleMapper;
+
     /**
      * 新增电影
      * @param movieDTO
@@ -68,8 +73,9 @@ public class MovieServiceImpl implements MovieService {
     public void update(MovieDTO movieDTO) {
         Movie movie = new Movie();
         BeanUtils.copyProperties(movieDTO, movie);
-        if(movieDTO.getStatus()== StatusConstant.DISABLE){
+        if(movieDTO.getStatus().equals(StatusConstant.DISABLE)){
             //TODO自动取消未开场的排片
+            scheduleMapper.setStatusDisable(movie);
         }
         movieMapper.update(movie);
     }

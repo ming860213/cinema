@@ -1,6 +1,7 @@
 package com.cinema.mapper;
 
 import com.cinema.annotation.AutoFill;
+import com.cinema.entity.Movie;
 import com.cinema.entity.Schedule;
 import com.cinema.enumeration.OperationType;
 import org.apache.ibatis.annotations.Mapper;
@@ -25,4 +26,10 @@ public interface ScheduleMapper {
      */
     @AutoFill(OperationType.INSERT)
     void insert(Schedule schedule);
+
+    /**
+     * 自动取消后续排片
+     * @param movie
+     */
+    void setStatusDisable(Movie movie);
 }

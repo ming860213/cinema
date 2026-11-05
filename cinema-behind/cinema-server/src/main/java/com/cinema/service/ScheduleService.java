@@ -1,6 +1,7 @@
 package com.cinema.service;
 
 import com.cinema.dto.ScheduleDTO;
+import com.cinema.entity.Movie;
 
 public interface ScheduleService {
     /**
@@ -8,4 +9,6 @@ public interface ScheduleService {
      * @param scheduleDTO
      */
     void insert(ScheduleDTO scheduleDTO);
+
+
 }
