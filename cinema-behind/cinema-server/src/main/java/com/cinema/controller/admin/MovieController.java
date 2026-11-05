@@ -73,6 +73,7 @@ public class MovieController {
     @PutMapping
     @ApiOperation(value = "修改电影")
     public Result updateMovie(@RequestBody MovieDTO movieDTO) {
+        log.info("修改电影:{}",movieDTO);
         movieService.update(movieDTO);
         return Result.success();
     }
@@ -85,6 +86,7 @@ public class MovieController {
     @DeleteMapping
     @ApiOperation(value = "删除电影")
     public Result deleteMovie(List<Long> ids) {
+        log.info("删除电影ids:{}",ids);
         movieService.deleteMovie(ids);
         return Result.success();
     }
@@ -98,6 +100,7 @@ public class MovieController {
     @PostMapping("/status/{status}")
     @ApiOperation(value = "上映/下映电影")
     public Result startOrStop(@PathVariable Integer status,Long id) {
+        log.info("上映或下映电影：{}",status);
         movieService.startOrStop(status,id);
         return Result.success();
     }
@@ -110,6 +113,7 @@ public class MovieController {
     @GetMapping("/list")
     @ApiOperation(value = "查询上映中的影片")
     public Result<List<MovieVO>> getMovieOnStatus(@RequestBody MovieDTO movieDTO) {
+        log.info("查询上映中的电影：{}",movieDTO);
         List<MovieVO>movieVOList=movieService.getMovieList(movieDTO);
         return Result.success(movieVOList);
     }
@@ -117,6 +121,7 @@ public class MovieController {
     @GetMapping("/listAll")
     @ApiOperation(value = "查询所有电影")
     public Result<List<MovieVO>> getAllMovieOnStatus(@RequestBody MovieDTO movieDTO) {
+        log.info("查询所有电影");
         List<MovieVO>movieVOList=movieService.getAllMovie(movieDTO);
         return Result.success(movieVOList);
     }

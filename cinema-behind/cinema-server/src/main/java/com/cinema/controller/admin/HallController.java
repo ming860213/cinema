@@ -28,6 +28,7 @@ public class HallController {
     @PostMapping
     @ApiOperation(value = "新增影厅")
     public Result insertHall(HallDTO hallDTO) {
+        log.info("新增影厅:{}",hallDTO);
         hallService.insertHall(hallDTO);
         return Result.success();
     }
