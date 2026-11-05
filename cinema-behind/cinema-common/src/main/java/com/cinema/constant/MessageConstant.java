@@ -26,4 +26,5 @@ public class MessageConstant {
     public static final String MOVIE_NOT_ON_REALSE = "没有电影在上映";
     public static final String HALL_NOT_FOUND = "影厅不存在";
     public static final String HALL_MOVIE_ON_SCHEDULED = "影厅存在排片中的电影，无法修改";
+    public static final String SCHEDULE_TIME_CONFLICT = "排片存在时间冲突";
 }

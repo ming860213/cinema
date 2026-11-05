@@ -43,7 +43,7 @@
         <if test="type !=null">and type=#{type}</if>
     </where>
     </select>
-    <select id="lockById">
+    <select id="lockById" resultType="Hall">
         select * from hall where id=#{id} for update
     </select>
 </mapper>

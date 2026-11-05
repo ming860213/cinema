@@ -55,7 +55,9 @@ public interface HallMapper {
 
     /**
      * 将传入的请求上锁
+     *
      * @param hallId
+     * @return
      */
-    void lockById(Long hallId);
+    Hall lockById(Long hallId);
 }

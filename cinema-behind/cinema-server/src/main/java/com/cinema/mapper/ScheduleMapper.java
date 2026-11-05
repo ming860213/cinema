@@ -1,7 +1,28 @@
 package com.cinema.mapper;
 
+import com.cinema.annotation.AutoFill;
+import com.cinema.entity.Schedule;
+import com.cinema.enumeration.OperationType;
 import org.apache.ibatis.annotations.Mapper;
+
+import java.time.LocalDateTime;
 
 @Mapper
 public interface ScheduleMapper {
+
+    /**
+     * 排片是否矛盾
+     * @param schedule
+     * @param begin
+     * @param end
+     * @param selfId
+     */
+    int countConflict(Schedule schedule, LocalDateTime begin, LocalDateTime end, Long selfId);
+
+    /**
+     * 新增排片
+     * @param schedule
+     */
+    @AutoFill(OperationType.INSERT)
+    void insert(Schedule schedule);
 }
