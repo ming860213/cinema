@@ -29,5 +29,12 @@ public interface HallMapper {
      * @param id
      * @return
      */
-    Hall getByid(Long id);
+    Hall getById(Long id);
+
+    /**
+     * 修改影厅
+     * @param hall
+     */
+    @AutoFill(value = OperationType.UPDATE)
+    void update(Hall hall);
 }

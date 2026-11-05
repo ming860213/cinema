@@ -7,6 +7,19 @@
         insert into hall (name, type, row_count, col_count, status, create_time, update_time, create_user, update_user) VALUES
          (#{name},#{type},#{rowCount},#{colCount},#{status},#{createTime},#{updateTime},#{createUser},#{updateUser})
     </insert>
+    <update id="update">
+        update hall
+        <set>
+            <if test="name !=null">and name=#{name}</if>
+            <if test="type !=null">and type=#{type}</if>
+            <if test="status !=null">and status=#{status}</if>
+            <if test="rowCount!=null">and row_count=#{rowCount}</if>
+            <if test="colCount!=null">and col_count=#{colCount}</if>
+            <if test="updateTime!=null">and update_time=#{updateTime}</if>
+            <if test="updateUser !=null">and update_user=#{updateUser}</if>
+        </set>
+        where id=#{id}
+    </update>
     <select id="pageQuery" resultType="com.cinema.vo.HallVO">
         select * from hall
         <where>
@@ -15,7 +28,7 @@
         </where>
         order by create_time desc
     </select>
-    <select id="getByid" resultType="com.cinema.entity.Hall">
+    <select id="getById" resultType="com.cinema.entity.Hall">
         select * from hall where id=#{id}
     </select>
 </mapper>

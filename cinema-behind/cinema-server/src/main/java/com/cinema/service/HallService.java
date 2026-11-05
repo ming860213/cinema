@@ -25,4 +25,10 @@ public interface HallService {
      * @return
      */
     HallVO getHallVO(Long id);
+
+    /**
+     * 修改影厅
+     * @param hallDTO
+     */
+    void update(HallDTO hallDTO);
 }

@@ -60,4 +60,16 @@ public class HallController {
         HallVO hallVO=hallService.getHallVO(id);
         return Result.success(hallVO);
     }
+
+    /**
+     * 修改影厅
+     * @param hallDTO
+     * @return
+     */
+    @PutMapping
+    @ApiOperation(value = "修改影厅")
+    public Result updateHall(@RequestBody HallDTO hallDTO){
+        hallService.update(hallDTO);
+        return Result.success();
+    }
 }

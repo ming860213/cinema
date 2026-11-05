@@ -7,6 +7,7 @@ import com.cinema.context.BaseContext;
 import com.cinema.dto.HallDTO;
 import com.cinema.dto.HallPageQueryDTO;
 import com.cinema.entity.Hall;
+import com.cinema.entity.Schedule;
 import com.cinema.entity.Seat;
 import com.cinema.exception.BaseException;
 import com.cinema.mapper.HallMapper;
@@ -66,12 +67,31 @@ public class HallServiceImpl implements HallService {
      */
     public HallVO getHallVO(Long id) {
         HallVO hallVO = new HallVO();
-        Hall hall=hallMapper.getByid(id);
+        Hall hall=hallMapper.getById(id);
         if(hall==null){
             throw new BaseException(MessageConstant.HALL_NOT_FOUND);
         }
         BeanUtils.copyProperties(hall,hallVO);
         return hallVO;
+    }
+
+    /**
+     * 修改影厅
+     * @param hallDTO
+     */
+    public void update(HallDTO hallDTO) {
+        Hall hall = new Hall();
+        BeanUtils.copyProperties(hallDTO, hall);
+        Hall beforeHall=hallMapper.getById(hall.getId());
+        //通过排片表与现在时间进行搜索，如果存在数据，则保持座位表不变
+        Schedule schedule=scheduleMapper.getIfScheduled(hall.getId(),LocalDateTime.now());
+        if(schedule !=null){
+        throw new BaseException(MessageConstant.HALL_MOVIE_ON_SCHEDULED);
+        }
+        hallMapper.update(hall);
+        seatMapper.deleteByHallId(hall.getId());
+        List<Seat> seats = getSeats(hall);
+        seatMapper.insertBatch(seats);
     }
 
     /**
