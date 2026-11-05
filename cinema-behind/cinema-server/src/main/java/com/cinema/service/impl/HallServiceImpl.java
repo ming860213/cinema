@@ -101,8 +101,8 @@ public class HallServiceImpl implements HallService {
      */
     @Transactional
     public void deleteHalls(List<Long> ids) {
-        List<Schedule>schedules=scheduleMapper.getByIds(ids);
-        if(!schedules.isEmpty()){
+        int count=scheduleMapper.getCountByIds(ids);
+        if(count>0){
             throw new BaseException(MessageConstant.HALL_MOVIE_ON_SCHEDULED);
         }
         hallMapper.deleteBatch(ids);
