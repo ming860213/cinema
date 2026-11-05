@@ -101,6 +101,7 @@ public class HallServiceImpl implements HallService {
      */
     @Transactional
     public void deleteHalls(List<Long> ids) {
+        //查询所有排片条数
         int count=scheduleMapper.getCountByIds(ids);
         if(count>0){
             throw new BaseException(MessageConstant.HALL_MOVIE_ON_SCHEDULED);
