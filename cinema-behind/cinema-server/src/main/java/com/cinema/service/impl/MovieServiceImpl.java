@@ -74,7 +74,6 @@ public class MovieServiceImpl implements MovieService {
         Movie movie = new Movie();
         BeanUtils.copyProperties(movieDTO, movie);
         if(movieDTO.getStatus().equals(StatusConstant.DISABLE)){
-            //TODO自动取消未开场的排片
             scheduleMapper.setStatusDisable(movie);
         }
         movieMapper.update(movie);
