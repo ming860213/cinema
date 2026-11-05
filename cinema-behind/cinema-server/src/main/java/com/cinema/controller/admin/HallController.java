@@ -99,4 +99,15 @@ public class HallController {
         hallService.startOrStopHall(status,id);
         return Result.success();
     }
+
+    /**
+     * 查询启用影厅列表
+     * @return
+     */
+    @GetMapping("/list")
+    @ApiOperation(value = "查询启用影厅")
+    public Result<List<HallVO>> list(Integer type) {
+        List<HallVO> hallVOList = hallService.list(type);
+        return Result.success(hallVOList);
+    }
 }

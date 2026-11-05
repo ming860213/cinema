@@ -46,4 +46,10 @@ public interface HallService {
      * @param id
      */
     void startOrStopHall(Integer status, Long id);
+
+    /**
+     * 查询启用影厅列表
+     * @return
+     */
+    List<HallVO> list(Integer type);
 }

@@ -45,4 +45,11 @@ public interface HallMapper {
      * @param ids
      */
     void deleteBatch(List<Long> ids);
+
+    /**
+     * 查询启用影厅
+     * @param hall
+     * @return
+     */
+    List<HallVO> getAllHall(Hall hall);
 }

@@ -141,6 +141,19 @@ public class HallServiceImpl implements HallService {
         hallMapper.update(hall);
     }
 
+    @Override
+    public List<HallVO> list(Integer type) {
+        Hall hall=Hall.builder()
+                .type(type)
+                .status(StatusConstant.ENABLE)
+                .build();
+        List<HallVO>HallVOList=hallMapper.getAllHall(hall);
+        if(HallVOList.isEmpty()){
+            throw new BaseException(MessageConstant.HALL_NOT_FOUND);
+        }
+        return HallVOList;
+    }
+
     /**
      * 创建座位与影厅的关系
      * @param hall

@@ -37,4 +37,10 @@
     <select id="getById" resultType="com.cinema.entity.Hall">
         select * from hall where id=#{id}
     </select>
+    <select id="getAllHall" resultType="com.cinema.vo.HallVO">
+        select * from hall <where>
+        <if test="status !=null">and status =#{status}</if>
+        <if test="type !=null">and type=#{type}</if>
+    </where>
+    </select>
 </mapper>
