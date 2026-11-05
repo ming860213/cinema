@@ -1,5 +1,6 @@
 package com.cinema.service.impl;
 
+import com.cinema.constant.MessageConstant;
 import com.cinema.constant.StatusConstant;
 import com.cinema.constant.TypeConstant;
 import com.cinema.context.BaseContext;
@@ -7,6 +8,7 @@ import com.cinema.dto.HallDTO;
 import com.cinema.dto.HallPageQueryDTO;
 import com.cinema.entity.Hall;
 import com.cinema.entity.Seat;
+import com.cinema.exception.BaseException;
 import com.cinema.mapper.HallMapper;
 import com.cinema.mapper.SeatMapper;
 import com.cinema.result.PageResult;
@@ -57,6 +59,26 @@ public class HallServiceImpl implements HallService {
         return new PageResult(page.getTotal(),page.getResult());
     }
 
+    /**
+     * 查询影厅详情
+     * @param id
+     * @return
+     */
+    public HallVO getHallVO(Long id) {
+        HallVO hallVO = new HallVO();
+        Hall hall=hallMapper.getByid(id);
+        if(hall==null){
+            throw new BaseException(MessageConstant.HALL_NOT_FOUND);
+        }
+        BeanUtils.copyProperties(hall,hallVO);
+        return hallVO;
+    }
+
+    /**
+     * 创建座位与影厅的关系
+     * @param hall
+     * @return
+     */
     private List<Seat> getSeats(Hall hall){
         LocalDateTime now = LocalDateTime.now();
         Long currentId = BaseContext.getCurrentId();

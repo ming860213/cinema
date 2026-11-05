@@ -2,10 +2,12 @@ package com.cinema.controller.admin;
 
 import com.cinema.dto.HallDTO;
 import com.cinema.dto.HallPageQueryDTO;
+import com.cinema.entity.Hall;
 import com.cinema.entity.Movie;
 import com.cinema.result.PageResult;
 import com.cinema.result.Result;
 import com.cinema.service.HallService;
+import com.cinema.vo.HallVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -44,5 +46,18 @@ public class HallController {
         log.info("影厅分页查询：{}",hallPageQueryDTO);
         PageResult pageResult = hallService.pageQuery(hallPageQueryDTO);
         return Result.success(pageResult);
+    }
+
+
+    /**
+     * 查询影厅详情
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    @ApiOperation(value = "查询影厅详情")
+    public Result<HallVO>getHallVO(@PathVariable Long id){
+        HallVO hallVO=hallService.getHallVO(id);
+        return Result.success(hallVO);
     }
 }

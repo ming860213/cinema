@@ -24,4 +24,5 @@ public class MessageConstant {
     public static final String CATEGORY_BE_RELATED_BY_GOOD = "分类关联商品，无法删除";
     public static final String MOVIE_NOT_FOUND = "电影不存在";
     public static final String MOVIE_NOT_ON_REALSE = "没有电影在上映";
+    public static final String HALL_NOT_FOUND = "影厅不存在";
 }

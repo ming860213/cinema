@@ -15,4 +15,7 @@
         </where>
         order by create_time desc
     </select>
+    <select id="getByid" resultType="com.cinema.entity.Hall">
+        select * from hall where id=#{id}
+    </select>
 </mapper>

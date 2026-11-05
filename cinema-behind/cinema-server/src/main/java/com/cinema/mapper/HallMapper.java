@@ -23,4 +23,11 @@ public interface HallMapper {
      * @return
      */
     Page<HallVO> pageQuery(HallPageQueryDTO hallPageQueryDTO);
+
+    /**
+     * 获取影厅
+     * @param id
+     * @return
+     */
+    Hall getByid(Long id);
 }

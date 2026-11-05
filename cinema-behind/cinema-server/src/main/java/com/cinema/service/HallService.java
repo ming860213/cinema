@@ -3,6 +3,7 @@ package com.cinema.service;
 import com.cinema.dto.HallDTO;
 import com.cinema.dto.HallPageQueryDTO;
 import com.cinema.result.PageResult;
+import com.cinema.vo.HallVO;
 
 public interface HallService {
     /**
@@ -17,4 +18,11 @@ public interface HallService {
      * @return
      */
     PageResult pageQuery(HallPageQueryDTO hallPageQueryDTO);
+
+    /**
+     * 查询影厅详情
+     * @param id
+     * @return
+     */
+    HallVO getHallVO(Long id);
 }
