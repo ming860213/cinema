@@ -5,6 +5,8 @@ import com.cinema.dto.HallPageQueryDTO;
 import com.cinema.result.PageResult;
 import com.cinema.vo.HallVO;
 
+import java.util.List;
+
 public interface HallService {
     /**
      * 新增影厅
@@ -31,4 +33,10 @@ public interface HallService {
      * @param hallDTO
      */
     void update(HallDTO hallDTO);
+
+    /**
+     * 批量删除影厅
+     * @param ids
+     */
+    void deleteHalls(List<Long> ids);
 }

@@ -84,7 +84,7 @@ public class HallServiceImpl implements HallService {
         Hall hall = new Hall();
         BeanUtils.copyProperties(hallDTO, hall);
         Hall beforeHall=hallMapper.getById(hall.getId());
-        //通过排片表与现在时间进行搜索，如果存在数据，则保持座位表不变
+        //通过排片表与现在时间进行搜索，如果存在数据，则保持座位表不变（end_time>now and status==1）
         Schedule schedule=scheduleMapper.getIfScheduled(hall.getId(),LocalDateTime.now());
         if(schedule !=null){
         throw new BaseException(MessageConstant.HALL_MOVIE_ON_SCHEDULED);
@@ -93,6 +93,22 @@ public class HallServiceImpl implements HallService {
         seatMapper.deleteByHallId(hall.getId());
         List<Seat> seats = getSeats(hall);
         seatMapper.insertBatch(seats);
+    }
+
+    /**
+     * 批量删除影厅
+     * @param ids
+     */
+    @Transactional
+    public void deleteHalls(List<Long> ids) {
+        List<Schedule>schedules=scheduleMapper.getByIds(ids);
+        if(!schedules.isEmpty()){
+            throw new BaseException(MessageConstant.HALL_MOVIE_ON_SCHEDULED);
+        }
+        hallMapper.deleteBatch(ids);
+        for (Long id:ids){
+            seatMapper.deleteByHallId(id);
+        }
     }
 
     /**

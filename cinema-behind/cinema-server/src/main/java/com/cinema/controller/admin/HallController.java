@@ -14,6 +14,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController("adminHallController")
 @RequestMapping("/admin/hall")
 @Api(tags = "影厅相关接口")
@@ -70,6 +72,18 @@ public class HallController {
     @ApiOperation(value = "修改影厅")
     public Result updateHall(@RequestBody HallDTO hallDTO){
         hallService.update(hallDTO);
+        return Result.success();
+    }
+
+    /**
+     * 批量删除影厅
+     * @param ids
+     * @return
+     */
+    @DeleteMapping
+    @ApiOperation(value = "批量删除影厅")
+    public Result deleteHalls(@RequestParam List<Long> ids){
+        hallService.deleteHalls(ids);
         return Result.success();
     }
 }

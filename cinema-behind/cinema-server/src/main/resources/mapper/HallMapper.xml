@@ -20,6 +20,12 @@
         </set>
         where id=#{id}
     </update>
+    <delete id="deleteBatch">
+        delete from hall where id in
+        <foreach collection="ids" item="id" separator=",">
+        #{id}
+    </foreach>
+    </delete>
     <select id="pageQuery" resultType="com.cinema.vo.HallVO">
         select * from hall
         <where>

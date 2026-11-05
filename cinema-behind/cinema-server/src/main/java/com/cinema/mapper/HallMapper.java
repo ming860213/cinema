@@ -8,6 +8,8 @@ import com.cinema.vo.HallVO;
 import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 @Mapper
 public interface HallMapper {
     /**
@@ -37,4 +39,10 @@ public interface HallMapper {
      */
     @AutoFill(value = OperationType.UPDATE)
     void update(Hall hall);
+
+    /**
+     * 批量删除影厅
+     * @param ids
+     */
+    void deleteBatch(List<Long> ids);
 }
