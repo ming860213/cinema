@@ -11,7 +11,7 @@ public class SchedulePageQueryDTO implements Serializable {
 
     private int pageSize;
 
-    private Long movidId;
+    private Long movieId;
 
     private Long hallId;
 

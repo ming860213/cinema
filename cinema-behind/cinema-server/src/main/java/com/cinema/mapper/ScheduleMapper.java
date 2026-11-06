@@ -1,9 +1,12 @@
 package com.cinema.mapper;
 
 import com.cinema.annotation.AutoFill;
+import com.cinema.dto.SchedulePageQueryDTO;
 import com.cinema.entity.Movie;
 import com.cinema.entity.Schedule;
 import com.cinema.enumeration.OperationType;
+import com.cinema.vo.ScheduleVO;
+import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.time.LocalDateTime;
@@ -40,4 +43,11 @@ public interface ScheduleMapper {
      * @return
      */
     int countMovie(List<Long> ids);
+
+    /**
+     * 排片分页查询
+     * @param schedulePageQueryDTO
+     * @return
+     */
+    Page<ScheduleVO> pageQuery(SchedulePageQueryDTO schedulePageQueryDTO);
 }

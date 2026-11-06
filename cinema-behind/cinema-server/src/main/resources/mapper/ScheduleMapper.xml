@@ -21,4 +21,13 @@
         movie_id=#{movieId}
     </foreach>
     </select>
+    <select id="pageQuery" resultType="com.cinema.vo.ScheduleVO">
+        select * from schedule <where>
+        <if test="status !=null">and status =#{status}</if>
+        <if test="beginTimeStart !=null">and begin_time &gt; #{beginTimeStart}</if>
+        <if test="beginTimeEnd !=null">and begin_time &lt; #{beginTimeEnd}</if>
+        <if test="hallId !=null">and hall_id=#{hallId}</if>
+        <if test="movieId!=null">and movie_id=#{movieId}</if>
+        </where>
+    </select>
 </mapper>

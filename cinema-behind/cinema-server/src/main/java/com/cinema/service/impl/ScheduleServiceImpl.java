@@ -3,6 +3,7 @@ package com.cinema.service.impl;
 import com.cinema.constant.MessageConstant;
 import com.cinema.constant.StatusConstant;
 import com.cinema.dto.ScheduleDTO;
+import com.cinema.dto.SchedulePageQueryDTO;
 import com.cinema.entity.Hall;
 import com.cinema.entity.Movie;
 import com.cinema.entity.Schedule;
@@ -12,7 +13,11 @@ import com.cinema.mapper.HallMapper;
 import com.cinema.mapper.MovieMapper;
 import com.cinema.mapper.ScheduleMapper;
 import com.cinema.mapper.ScheduleSeatMapper;
+import com.cinema.result.PageResult;
 import com.cinema.service.ScheduleService;
+import com.cinema.vo.ScheduleVO;
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,6 +36,8 @@ public class ScheduleServiceImpl implements ScheduleService {
     private MovieMapper movieMapper;
     @Autowired
     private ScheduleSeatMapper scheduleSeatMapper;
+    @Autowired
+    private ScheduleService scheduleService;
 
     /**
      * 新增影片
@@ -56,5 +63,16 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
         scheduleMapper.insert(schedule);
         scheduleSeatMapper.insertByHallId(hall.getId(),schedule.getId());
+    }
+
+    /**
+     * 排片分页查询
+     * @param schedulePageQueryDTO
+     * @return
+     */
+    public PageResult pageQuery(SchedulePageQueryDTO schedulePageQueryDTO) {
+        PageHelper.startPage(schedulePageQueryDTO.getPage(),schedulePageQueryDTO.getPageSize());
+        Page<ScheduleVO>page=scheduleMapper.pageQuery(schedulePageQueryDTO);
+        return ;
     }
 }
