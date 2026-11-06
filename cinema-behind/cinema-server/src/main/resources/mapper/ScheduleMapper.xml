@@ -30,4 +30,7 @@
         <if test="movieId!=null">and movie_id=#{movieId}</if>
         </where>
     </select>
+    <select id="getVOById" resultType="com.cinema.vo.ScheduleVO">
+        select * from schedule where id=#{id}
+    </select>
 </mapper>

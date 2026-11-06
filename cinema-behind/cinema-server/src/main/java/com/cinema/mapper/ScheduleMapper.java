@@ -50,4 +50,11 @@ public interface ScheduleMapper {
      * @return
      */
     Page<ScheduleVO> pageQuery(SchedulePageQueryDTO schedulePageQueryDTO);
+
+    /**
+     * 查询排片详情
+     * @param schedule
+     * @return
+     */
+    ScheduleVO getVOById(Schedule schedule);
 }

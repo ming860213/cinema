@@ -28,4 +28,5 @@ public class MessageConstant {
     public static final String HALL_MOVIE_ON_SCHEDULED = "影厅存在排片中的电影，无法修改";
     public static final String SCHEDULE_TIME_CONFLICT = "排片存在时间冲突";
     public static final String MOVIE_ON_SCHEDULE = "电影还有排片，无法删除";
+    public static final String SCHEDULE_NOT_FOUND = "排片不存在";
 }

@@ -3,9 +3,11 @@ package com.cinema.controller.admin;
 import com.cinema.dto.ScheduleDTO;
 import com.cinema.dto.SchedulePageQueryDTO;
 import com.cinema.entity.Schedule;
+import com.cinema.mapper.ScheduleMapper;
 import com.cinema.result.PageResult;
 import com.cinema.result.Result;
 import com.cinema.service.ScheduleService;
+import com.cinema.vo.ScheduleVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -20,6 +22,8 @@ import org.springframework.web.bind.annotation.*;
 public class ScheduleController {
     @Autowired
     private ScheduleService scheduleService;
+    @Autowired
+    private ScheduleMapper scheduleMapper;
 
     /**
      * 新增排片
@@ -43,5 +47,17 @@ public class ScheduleController {
     public Result<PageResult>pageQuery(@RequestBody SchedulePageQueryDTO schedulePageQueryDTO){
         PageResult pageResult =scheduleService.pageQuery(schedulePageQueryDTO);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 查询排片详情
+     * @param id
+     * @return
+     */
+    @GetMapping("/{id}")
+    @ApiOperation(value = "查询排片详情")
+    public Result<ScheduleVO> scheduleDetail(@PathVariable Long id){
+        ScheduleVO scheduleVO=scheduleService.scheduleDetail(id);
+        return Result.success(scheduleVO);
     }
 }

@@ -9,6 +9,7 @@ import com.cinema.entity.Movie;
 import com.cinema.entity.Schedule;
 import com.cinema.exception.BaseException;
 import com.cinema.exception.ScheduleConflictException;
+import com.cinema.exception.ScheduleNotFoundException;
 import com.cinema.mapper.HallMapper;
 import com.cinema.mapper.MovieMapper;
 import com.cinema.mapper.ScheduleMapper;
@@ -74,5 +75,19 @@ public class ScheduleServiceImpl implements ScheduleService {
         PageHelper.startPage(schedulePageQueryDTO.getPage(),schedulePageQueryDTO.getPageSize());
         Page<ScheduleVO>page=scheduleMapper.pageQuery(schedulePageQueryDTO);
         return new  PageResult(page.getTotal(),page.getResult());
+    }
+
+    /**
+     * 查询排片详情
+     * @param id
+     * @return
+     */
+    public ScheduleVO scheduleDetail(Long id) {
+        Schedule schedule=Schedule.builder().id(id).build();
+        ScheduleVO scheduleVO=scheduleMapper.getVOById(schedule);
+        if(scheduleVO==null){
+            throw new ScheduleNotFoundException(MessageConstant.SCHEDULE_NOT_FOUND);
+        }
+        return scheduleVO;
     }
 }
