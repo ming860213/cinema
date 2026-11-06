@@ -90,4 +90,19 @@ public class ScheduleServiceImpl implements ScheduleService {
         }
         return scheduleVO;
     }
+
+    /**
+     * 修改排片
+     * @param scheduleDTO
+     */
+    public void update(ScheduleDTO scheduleDTO) {
+         Schedule schedule=new Schedule();
+         BeanUtils.copyProperties(scheduleDTO,schedule);
+        int count = scheduleMapper.countConflict(schedule, schedule.getBeginTime(), schedule.getEndTime(), schedule.getId());
+        if(count>0){
+             throw new ScheduleConflictException(MessageConstant.SCHEDULE_TIME_CONFLICT);
+         }
+        //TODOscheduleseatMapper表搜索，若count>0则抛异常
+
+    }
 }

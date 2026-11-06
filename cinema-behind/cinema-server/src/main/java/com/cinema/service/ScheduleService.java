@@ -27,4 +27,10 @@ public interface ScheduleService {
      * @return
      */
     ScheduleVO scheduleDetail(Long id);
+
+    /**
+     * 修改排片
+     * @param scheduleDTO
+     */
+    void update(ScheduleDTO scheduleDTO);
 }

@@ -60,4 +60,16 @@ public class ScheduleController {
         ScheduleVO scheduleVO=scheduleService.scheduleDetail(id);
         return Result.success(scheduleVO);
     }
+
+    /**
+     * 修改排片
+     * @param scheduleDTO
+     * @return
+     */
+    @PutMapping
+    @ApiOperation(value = "修改排片")
+    public Result updateSchedule(@RequestBody ScheduleDTO scheduleDTO){
+        scheduleService.update(scheduleDTO);
+        return Result.success();
+    }
 }
