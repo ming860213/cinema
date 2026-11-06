@@ -16,4 +16,9 @@
         where hall_id=#{hallId} and begin_time &lt; #{endTime} and end_time &gt;=#{beginTime}
         <if test="selfId !=null"> and id &lt; &gt; #{selfId}</if>
     </select>
+    <select id="countMovie" resultType="java.lang.Integer">
+        select count(id) from schedule where status=1 and<foreach collection="ids" item="movieId" separator=",">
+        movie_id=#{movieId}
+    </foreach>
+    </select>
 </mapper>

@@ -5,6 +5,7 @@ import com.cinema.constant.StatusConstant;
 import com.cinema.dto.MovieDTO;
 import com.cinema.dto.MoviePageQueryDTO;
 import com.cinema.entity.Movie;
+import com.cinema.exception.BaseException;
 import com.cinema.exception.MovieNotFoundException;
 import com.cinema.mapper.MovieMapper;
 import com.cinema.mapper.ScheduleMapper;
@@ -84,8 +85,11 @@ public class MovieServiceImpl implements MovieService {
      * @param ids
      */
     public void deleteMovie(List<Long> ids) {
-         //TODO scheduleMaooer搜索，有则抛异常，无就删
-
+         //scheduleMaooer搜索，有则抛异常，无就删
+        int count=scheduleMapper.countMovie(ids);
+        if(count>0){
+            throw new BaseException(MessageConstant.MOVIE_ON_SCHEDULE);
+        }
         movieMapper.deleteBatch(ids);
     }
 
@@ -106,7 +110,8 @@ public class MovieServiceImpl implements MovieService {
         }
         movieMapper.update(movie);
         if(movie.getStatus()==StatusConstant.DISABLE){
-            //TODO schedule表中后面排片的场次全部取消
+            // schedule表中后面排片的场次全部取消
+            scheduleMapper.setStatusDisable(movie);
         }
     }
 

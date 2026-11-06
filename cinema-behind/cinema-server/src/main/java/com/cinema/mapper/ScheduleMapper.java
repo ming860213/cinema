@@ -7,6 +7,7 @@ import com.cinema.enumeration.OperationType;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Mapper
 public interface ScheduleMapper {
@@ -32,4 +33,11 @@ public interface ScheduleMapper {
      * @param movie
      */
     void setStatusDisable(Movie movie);
+
+    /**
+     * 搜索电影是否有排片
+     * @param ids
+     * @return
+     */
+    int countMovie(List<Long> ids);
 }
