@@ -73,6 +73,6 @@ public class ScheduleServiceImpl implements ScheduleService {
     public PageResult pageQuery(SchedulePageQueryDTO schedulePageQueryDTO) {
         PageHelper.startPage(schedulePageQueryDTO.getPage(),schedulePageQueryDTO.getPageSize());
         Page<ScheduleVO>page=scheduleMapper.pageQuery(schedulePageQueryDTO);
-        return ;
+        return new  PageResult(page.getTotal(),page.getResult());
     }
 }
