@@ -140,4 +140,32 @@ public class ScheduleServiceImpl implements ScheduleService {
         scheduleSeatMapper.deleteBatch(ids);
         scheduleMapper.deleteBatch(ids);
     }
+
+    /**
+     * 取消或恢复排片
+     * @param status
+     * @param id
+     */
+    public void startOrStop(Integer status, Long id) {
+        Schedule schedule=Schedule.builder()
+                .id(id)
+                .status(status)
+                .build();
+        Schedule old=scheduleMapper.getById(id);
+        //确认排片存在
+        if(old==null){
+            throw new ScheduleNotFoundException(MessageConstant.SCHEDULE_NOT_FOUND);
+        }
+
+        //状态修改为启用，则进行矛盾检查，若恢复时段有新的排片，则抛异常
+        if(status.equals(StatusConstant.ENABLE)){
+            int countConflict = scheduleMapper.countConflict(schedule, old.getBeginTime(), old.getEndTime(), schedule.getId());
+            if(countConflict>0){
+                throw new ScheduleConflictException(MessageConstant.SCHEDULE_TIME_CONFLICT);
+            }
+        }
+        //若排片存在，状态修改为取消，则直接update
+        scheduleMapper.update(schedule);
+
+    }
 }

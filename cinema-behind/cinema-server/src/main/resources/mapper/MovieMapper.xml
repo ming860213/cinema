@@ -10,17 +10,17 @@
     <update id="update">
         update movie
         <set>
-            <if test="name !=null"> and name=#{name}</if>
-            <if test="status !=null">and status=#{status}</if>
-            <if test="categoryId!=null">and category_id=#{categoryId}</if>
-            <if test="description !=null"> and description=#{description}</if>
-            <if test="price !=null">and price=#{price}</if>
-            <if test="image !=null">and image=#{image}</if>
-            <if test="publishCompany !=null">and publish_company=#{publishCompany}</if>
-            <if test="publishNumber !=null">and publish_number=#{publishNumber}</if>
-            <if test="releaseTime !=null">and release_time=#{releaseTime} </if>
-            <if test="updateUser !=null">and update_user=#{updateUser}</if>
-            <if test="updateTime !=null">and update_time=#{updateTime}</if>
+            <if test="name !=null"> name=#{name},</if>
+            <if test="status !=null">status=#{status},</if>
+            <if test="categoryId!=null"> category_id=#{categoryId},</if>
+            <if test="description !=null">  description=#{description},</if>
+            <if test="price !=null"> price=#{price},</if>
+            <if test="image !=null"> image=#{image},</if>
+            <if test="publishCompany !=null"> publish_company=#{publishCompany},</if>
+            <if test="publishNumber !=null"> publish_number=#{publishNumber},</if>
+            <if test="releaseTime !=null"> release_time=#{releaseTime}, </if>
+            <if test="updateUser !=null"> update_user=#{updateUser},</if>
+            <if test="updateTime !=null"> update_time=#{updateTime},</if>
         </set>
         where id=#{id}
     </update>

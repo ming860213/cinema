@@ -13,15 +13,15 @@
     <update id="update">
         update schedule
         <set>
-            <if test="movieId !=null">and movie_id=#{movieId}</if>
-            <if test="hallId !=null">and hall_id=#{hallId}</if>
-            <if test="status !=null">and status=#{status}</if>
-            <if test="beginTime!=null">and begin_time=#{beginTime}</if>
-            <if test="endTime !=null">and end_time=#{endTime}</if>
-            <if test="basePrice !=null">and base_price=#{basePrice}</if>
-            <if test="language !=null">and language=#{language}</if>
-            <if test="updateUser !=null">and update_user=#{updateUser}</if>
-            <if test="updateTime !=null">and update_time=#{updateTime}</if>
+            <if test="movieId !=null"> movie_id=#{movieId},</if>
+            <if test="hallId !=null"> hall_id=#{hallId},</if>
+            <if test="status !=null"> status=#{status},</if>
+            <if test="beginTime!=null"> begin_time=#{beginTime},</if>
+            <if test="endTime !=null"> end_time=#{endTime},</if>
+            <if test="basePrice !=null"> base_price=#{basePrice},</if>
+            <if test="language !=null"> language=#{language},</if>
+            <if test="updateUser !=null">update_user=#{updateUser},</if>
+            <if test="updateTime !=null"> update_time=#{updateTime},</if>
         </set>
         where id=#{id}
     </update>

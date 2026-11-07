@@ -86,4 +86,17 @@ public class ScheduleController {
         scheduleService.delete(ids);
         return Result.success();
     }
+
+    /**
+     * 取消或恢复排片
+     * @param status
+     * @param id
+     * @return
+     */
+    @ApiOperation(value = "取消或恢复排片")
+    @PostMapping("/status/{status}")
+    public Result startOrStopSchedule(@PathVariable Integer status,Long id){
+        scheduleService.startOrStop(status,id);
+        return Result.success();
+    }
 }

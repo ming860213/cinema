@@ -41,4 +41,11 @@ public interface ScheduleService {
      * @param ids
      */
     void delete(List<Long> ids);
+
+    /**
+     * 取消或恢复影片
+     * @param status
+     * @param id
+     */
+    void startOrStop(Integer status, Long id);
 }
