@@ -8,6 +8,7 @@ import com.cinema.entity.Hall;
 import com.cinema.entity.Movie;
 import com.cinema.entity.Schedule;
 import com.cinema.exception.BaseException;
+import com.cinema.exception.DeletionNotAllowedException;
 import com.cinema.exception.ScheduleConflictException;
 import com.cinema.exception.ScheduleNotFoundException;
 import com.cinema.mapper.HallMapper;
@@ -25,6 +26,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class ScheduleServiceImpl implements ScheduleService {
@@ -117,5 +119,26 @@ public class ScheduleServiceImpl implements ScheduleService {
             scheduleSeatMapper.deleteBatch(schedule.getId());
             scheduleSeatMapper.insertByHallId(schedule.getId(),schedule.getHallId());
         }
+    }
+
+    /**
+     * 批量删除排片
+     * @param ids
+     */
+    public void delete(List<Long> ids) {
+        //判断是否有空请求
+        List<Schedule>scheduleList=scheduleMapper.getByIds(ids);
+        if(scheduleList.isEmpty()){
+            throw new ScheduleNotFoundException(MessageConstant.SCHEDULE_NOT_FOUND);
+        }
+        for(Long scheduleId:ids){
+            //判断是否产生有效订单
+            int count=scheduleSeatMapper.ifSold(scheduleId);
+            if(count>0){
+                throw new DeletionNotAllowedException(MessageConstant.SCHEDULE_ON_SALE);
+            }
+        }
+        scheduleMapper.deleteBatch(ids);
+        scheduleSeatMapper.deleteBatch(ids);
     }
 }

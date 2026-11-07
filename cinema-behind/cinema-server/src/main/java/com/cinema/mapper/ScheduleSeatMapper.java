@@ -71,5 +71,18 @@ public interface ScheduleSeatMapper {
      * @param scheduleId
      */
     @Delete("delete from schedule_seat where schedule_id=#{scheduleId}")
-    void deleteBatch(Long scheduleId);
+    void delete(Long scheduleId);
+
+    /**
+     * 查询是否产生有效订单
+     * @param scheduleId
+     * @return
+     */
+    int ifSold(Long scheduleId);
+
+    /**
+     * 批量删除
+     * @param ids
+     */
+    void deleteBatch(List<Long> ids);
 }

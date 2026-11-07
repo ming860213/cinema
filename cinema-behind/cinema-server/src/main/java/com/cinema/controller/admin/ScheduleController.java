@@ -14,6 +14,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 
 @RestController("adminScheduleController")
 @RequestMapping("/admin/schedule")
@@ -70,6 +72,18 @@ public class ScheduleController {
     @ApiOperation(value = "修改排片")
     public Result updateSchedule(@RequestBody ScheduleDTO scheduleDTO){
         scheduleService.update(scheduleDTO);
+        return Result.success();
+    }
+
+    /**
+     * 删除排片
+     * @param ids
+     * @return
+     */
+    @DeleteMapping
+    @ApiOperation(value = "删除排片")
+    public Result deleteSchedule(List<Long> ids){
+        scheduleService.delete(ids);
         return Result.success();
     }
 }

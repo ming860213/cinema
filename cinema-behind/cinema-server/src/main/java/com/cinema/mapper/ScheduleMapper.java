@@ -72,4 +72,17 @@ public interface ScheduleMapper {
      */
     @Select("select * from schedule where id=#{id}")
     Schedule getById(Long id);
+
+    /**
+     * 通过ids查询排片
+     * @param ids
+     * @return
+     */
+    List<Schedule> getByIds(List<Long> ids);
+
+    /**
+     * 批量删除影片
+     * @param ids
+     */
+    void deleteBatch(List<Long> ids);
 }

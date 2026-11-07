@@ -11,6 +11,11 @@
         where s.hall_id = #{hallId}
           and s.status = 1
     </insert>
+    <delete id="deleteBatch">
+        delete from schedule_seat where schedule_id in <foreach collection="ids" item="scheduleId" separator=",">
+        #{scheduleId}
+    </foreach>
+    </delete>
 
     <!-- 场次座位图，联表查出座位布局信息 -->
     <select id="listByScheduleId" resultType="com.cinema.vo.ScheduleSeatVO">
@@ -28,6 +33,9 @@
     </select>
     <select id="countSold" resultType="java.lang.Integer">
         select count(DISTINCT schedule_seat.schedule_id) from schedule_seat where status>0 and schedule_id=#{scheduleId}
+    </select>
+    <select id="ifSold" resultType="java.lang.Integer">
+        select exists(select * from schedule_seat where schedule_id=#{scheduleId} and status in(1,2))
     </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功 -->

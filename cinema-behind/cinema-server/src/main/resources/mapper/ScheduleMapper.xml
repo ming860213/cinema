@@ -25,6 +25,11 @@
         </set>
         where id=#{id}
     </update>
+    <delete id="deleteBatch">
+        delete from schedule where id in <foreach collection="ids" separator="," item="id">
+        #{id}
+    </foreach>
+    </delete>
 
     <select id="countConflict" resultType="java.lang.Integer">
         select count(*) from schedule
@@ -47,5 +52,10 @@
     </select>
     <select id="getVOById" resultType="com.cinema.vo.ScheduleVO">
         select * from schedule where id=#{id}
+    </select>
+    <select id="getByIds" resultType="com.cinema.entity.Schedule">
+        select * from schedule where id in <foreach collection="ids" item="id" separator=",">
+        #{id}
+    </foreach>
     </select>
 </mapper>

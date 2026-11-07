@@ -6,6 +6,8 @@ import com.cinema.entity.Movie;
 import com.cinema.result.PageResult;
 import com.cinema.vo.ScheduleVO;
 
+import java.util.List;
+
 public interface ScheduleService {
     /**
      * 新增排片
@@ -33,4 +35,10 @@ public interface ScheduleService {
      * @param scheduleDTO
      */
     void update(ScheduleDTO scheduleDTO);
+
+    /**
+     * 删除排片
+     * @param ids
+     */
+    void delete(List<Long> ids);
 }
