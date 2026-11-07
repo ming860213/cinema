@@ -12,6 +12,7 @@ import com.cinema.entity.Seat;
 import com.cinema.exception.BaseException;
 import com.cinema.mapper.HallMapper;
 import com.cinema.mapper.ScheduleMapper;
+import com.cinema.mapper.ScheduleSeatMapper;
 import com.cinema.mapper.SeatMapper;
 import com.cinema.result.PageResult;
 import com.cinema.service.HallService;
@@ -36,6 +37,8 @@ public class HallServiceImpl implements HallService {
     private SeatMapper seatMapper;
     @Autowired
     private ScheduleMapper scheduleMapper;
+    @Autowired
+    private ScheduleSeatMapper scheduleSeatMapper;
 
     /**
      * 新增影厅（同时生成座位）
