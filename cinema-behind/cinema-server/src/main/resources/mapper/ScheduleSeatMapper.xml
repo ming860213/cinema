@@ -45,6 +45,11 @@
         #{scheduleId}
     </foreach>
     </select>
+    <select id="countSoldByHallFuture" resultType="java.lang.Integer">
+        select count(*) from schedule
+        where hall_id = #{hallId} and status = 1
+          and begin_time &lt;= now() and end_time &gt; now()
+    </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功 -->
     <update id="lockSeat">
@@ -88,5 +93,11 @@
             update_time      = now()
         where status = 1
           and lock_expire_time &lt; now()
+    </update>
+    <update id="releaseByHallFuture">
+        update schedule
+        set status = 0, update_time = now()
+        where hall_id = #{hallId} and status = 1
+          and begin_time &gt; now()
     </update>
 </mapper>

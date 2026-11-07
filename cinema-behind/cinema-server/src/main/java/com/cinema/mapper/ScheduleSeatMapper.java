@@ -91,4 +91,17 @@ public interface ScheduleSeatMapper {
      * @param seatIds
      */
     void deleteBatchBySeatIds(List<Long> seatIds);
+
+    /**
+     * 查询未来场次是否已售出
+     * @param id
+     * @return
+     */
+    int countSoldByHallFuture(Long id);
+
+    /**
+     * 释放所有未来场次座位
+     * @param id
+     */
+    void releaseByHallFuture(Long id);
 }

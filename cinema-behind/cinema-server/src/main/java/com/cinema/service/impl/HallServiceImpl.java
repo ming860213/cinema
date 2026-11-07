@@ -125,7 +125,12 @@ public class HallServiceImpl implements HallService {
      * @param status
      * @param id
      */
+    @Transactional
     public void startOrStopHall(Integer status, Long id) {
+        Hall old=hallMapper.getById(id);
+        if(old==null){
+            throw new BaseException(MessageConstant.HALL_NOT_FOUND);
+        }
         Hall hall=Hall.builder()
                 .id(id)
                 .status(status)
@@ -138,10 +143,16 @@ public class HallServiceImpl implements HallService {
             }
             Schedule schedule=Schedule.builder()
                             .hallId(id)
-                            .status(status)
+                            .status(StatusConstant.DISABLE)
                             .build();
             //beginTime去比较现在时间，>则将状态改掉TODO
+            int sold = scheduleSeatMapper.countSoldByHallFuture(id);
+            if (sold > 0) {
+                throw new BaseException("该影厅未来场次存在已售票，请先处理订单");
+            }
+
             scheduleMapper.updateStatusAfterNow(schedule);
+            scheduleSeatMapper.releaseByHallFuture(id);
         }
         hallMapper.update(hall);
     }
