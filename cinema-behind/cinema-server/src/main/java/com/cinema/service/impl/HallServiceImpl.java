@@ -146,7 +146,11 @@ public class HallServiceImpl implements HallService {
         hallMapper.update(hall);
     }
 
-    @Override
+    /**
+     * 条件查询影厅
+     * @param type
+     * @return
+     */
     public List<HallVO> list(Integer type) {
         Hall hall=Hall.builder()
                 .type(type)

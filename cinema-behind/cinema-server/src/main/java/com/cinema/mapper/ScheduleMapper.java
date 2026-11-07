@@ -111,5 +111,16 @@ public interface ScheduleMapper {
      */
     int getCountByIds(List<Long> hallIds);
 
-    int countOnScheduled(Long id);
+    /**
+     * 查询是否有正在播放的电影
+     * @param hallId
+     * @return
+     */
+    int countOnScheduled(Long hallId);
+
+    /**
+     * 将后续的排片全部下映
+     * @param schedule
+     */
+    void updateStatusAfterNow(Schedule schedule);
 }

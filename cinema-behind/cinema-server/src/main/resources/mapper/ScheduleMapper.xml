@@ -25,6 +25,9 @@
         </set>
         where id=#{id}
     </update>
+    <update id="updateStatusAfterNow">
+        update schedule set status=#{status} where hall_id=#{hallId} and begin_time &gt;now()
+    </update>
     <delete id="deleteBatch">
         delete from schedule where id in <foreach collection="ids" separator="," item="id">
         #{id}
@@ -76,5 +79,8 @@
     </select>
     <select id="getIfScheduled" resultType="Integer">
     select count(id) from schedule where status=1 and end_time &gt;now() and hall_id=#{hallId}
+    </select>
+    <select id="countOnScheduled" resultType="java.lang.Integer">
+        select count(id) from schedule where hall_id =#{hallId} and end_time &gt;now() and begin_time &lt;=now() and status=1
     </select>
 </mapper>
