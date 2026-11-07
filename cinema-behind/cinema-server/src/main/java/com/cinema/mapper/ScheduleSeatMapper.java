@@ -75,10 +75,10 @@ public interface ScheduleSeatMapper {
 
     /**
      * 查询是否产生有效订单
-     * @param scheduleId
+     * @param scheduleIds
      * @return
      */
-    int ifSold(Long scheduleId);
+    int ifSold(List<Long> scheduleIds);
 
     /**
      * 批量删除

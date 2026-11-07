@@ -125,20 +125,19 @@ public class ScheduleServiceImpl implements ScheduleService {
      * 批量删除排片
      * @param ids
      */
+    @Transactional
     public void delete(List<Long> ids) {
         //判断是否有空请求
         List<Schedule>scheduleList=scheduleMapper.getByIds(ids);
         if(scheduleList.isEmpty()){
             throw new ScheduleNotFoundException(MessageConstant.SCHEDULE_NOT_FOUND);
         }
-        for(Long scheduleId:ids){
             //判断是否产生有效订单
-            int count=scheduleSeatMapper.ifSold(scheduleId);
-            if(count>0){
+            int count = scheduleSeatMapper.ifSold(ids);
+            if (count > 0) {
                 throw new DeletionNotAllowedException(MessageConstant.SCHEDULE_ON_SALE);
             }
-        }
-        scheduleMapper.deleteBatch(ids);
         scheduleSeatMapper.deleteBatch(ids);
+        scheduleMapper.deleteBatch(ids);
     }
 }
