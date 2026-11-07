@@ -1,6 +1,7 @@
 package com.cinema.service;
 
 import com.cinema.dto.ScheduleDTO;
+import com.cinema.dto.ScheduleListDTO;
 import com.cinema.dto.SchedulePageQueryDTO;
 import com.cinema.entity.Movie;
 import com.cinema.result.PageResult;
@@ -48,4 +49,11 @@ public interface ScheduleService {
      * @param id
      */
     void startOrStop(Integer status, Long id);
+
+    /**
+     * 按条件查询排片
+     * @param scheduleListDTO
+     * @return
+     */
+    List<ScheduleVO> list(ScheduleListDTO scheduleListDTO);
 }

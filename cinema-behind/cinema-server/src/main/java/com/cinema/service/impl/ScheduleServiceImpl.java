@@ -3,6 +3,7 @@ package com.cinema.service.impl;
 import com.cinema.constant.MessageConstant;
 import com.cinema.constant.StatusConstant;
 import com.cinema.dto.ScheduleDTO;
+import com.cinema.dto.ScheduleListDTO;
 import com.cinema.dto.SchedulePageQueryDTO;
 import com.cinema.entity.Hall;
 import com.cinema.entity.Movie;
@@ -25,6 +26,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -167,5 +169,29 @@ public class ScheduleServiceImpl implements ScheduleService {
         //若排片存在，状态修改为取消，则直接update
         scheduleMapper.update(schedule);
 
+    }
+
+    /**
+     * 按条件查询排片
+     * @param scheduleListDTO
+     * @return
+     */
+    public List<ScheduleVO> list(ScheduleListDTO scheduleListDTO) {
+        Schedule schedule=new Schedule();
+        BeanUtils.copyProperties(scheduleListDTO, schedule);
+        //排片是否存在
+        Schedule old=scheduleMapper.getById(schedule.getId());
+        if(old==null){
+            throw new ScheduleNotFoundException(MessageConstant.SCHEDULE_NOT_FOUND);
+        }
+        //存在，则按条件查询排片
+        //日期查询
+        LocalDate date = scheduleListDTO.getDate();
+        LocalDate nextDate=date.plusDays(1);
+        List<ScheduleVO>scheduleVOList=scheduleMapper.list(schedule,date,nextDate);
+        if(scheduleVOList.isEmpty()){
+            throw new ScheduleNotFoundException(MessageConstant.SCHEDULE_NOT_FOUND);
+        }
+        return  scheduleVOList;
     }
 }

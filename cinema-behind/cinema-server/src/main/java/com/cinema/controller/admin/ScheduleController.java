@@ -1,6 +1,7 @@
 package com.cinema.controller.admin;
 
 import com.cinema.dto.ScheduleDTO;
+import com.cinema.dto.ScheduleListDTO;
 import com.cinema.dto.SchedulePageQueryDTO;
 import com.cinema.entity.Schedule;
 import com.cinema.mapper.ScheduleMapper;
@@ -98,5 +99,17 @@ public class ScheduleController {
     public Result startOrStopSchedule(@PathVariable Integer status,Long id){
         scheduleService.startOrStop(status,id);
         return Result.success();
+    }
+
+    /**
+     * 按条件查询排片
+     * @param scheduleListDTO
+     * @return
+     */
+    @GetMapping("/list")
+    @ApiOperation(value = "按条件查询排片")
+    public Result<List<ScheduleVO>> listSchedule(@RequestBody ScheduleListDTO scheduleListDTO){
+        List<ScheduleVO>scheduleVOList=scheduleService.list(scheduleListDTO);
+        return Result.success(scheduleVOList);
     }
 }

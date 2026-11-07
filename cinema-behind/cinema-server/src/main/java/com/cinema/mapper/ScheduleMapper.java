@@ -10,6 +10,7 @@ import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -85,4 +86,14 @@ public interface ScheduleMapper {
      * @param ids
      */
     void deleteBatch(List<Long> ids);
+
+    /**
+     * 按条件查询排片
+     *
+     * @param schedule
+     * @param date
+     * @param nextDate
+     * @return
+     */
+    List<ScheduleVO> list(Schedule schedule, LocalDate date, LocalDate nextDate);
 }
