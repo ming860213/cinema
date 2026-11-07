@@ -12,7 +12,7 @@
           and s.status = 1
     </insert>
     <delete id="deleteBatch">
-        delete from schedule_seat where schedule_id in <foreach collection="ids" item="scheduleId" separator=",">
+        delete from schedule_seat where schedule_id in <foreach collection="ids" item="scheduleId" separator="," open="(" close=")">
         #{scheduleId}
     </foreach>
     </delete>
@@ -36,9 +36,9 @@
     </select>
     <select id="ifSold" resultType="java.lang.Integer">
         select count(*) from schedule_seat where  status in(1,2) and schedule_id in <foreach
-            collection="scheduleIds" item="scheduleId" separator=",">
+            collection="scheduleIds" item="scheduleId" separator="," open="(" close=")">
         #{scheduleId}
-    </foreach> )
+    </foreach>
     </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功 -->
