@@ -1,6 +1,8 @@
 package com.cinema.mapper;
 
+import com.cinema.entity.Schedule;
 import com.cinema.vo.ScheduleSeatVO;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -56,4 +58,18 @@ public interface ScheduleSeatMapper {
      * @return 影响行数
      */
     int releaseExpired();
+
+    /**
+     * 计算所有已售出的场次
+     * @param schedule
+     * @return
+     */
+    int countSold(Schedule schedule);
+
+    /**
+     * 删除排片座位
+     * @param scheduleId
+     */
+    @Delete("delete from schedule_seat where schedule_id=#{scheduleId}")
+    void deleteBatch(Long scheduleId);
 }

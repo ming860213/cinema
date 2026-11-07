@@ -95,14 +95,27 @@ public class ScheduleServiceImpl implements ScheduleService {
      * 修改排片
      * @param scheduleDTO
      */
+    @Transactional
     public void update(ScheduleDTO scheduleDTO) {
-         Schedule schedule=new Schedule();
-         BeanUtils.copyProperties(scheduleDTO,schedule);
+        Schedule schedule=new Schedule();
+        BeanUtils.copyProperties(scheduleDTO,schedule);
+        //获取旧的数据
+        Schedule old=scheduleMapper.getById(schedule.getId());
+        //查找是否更新排片有时间冲突
         int count = scheduleMapper.countConflict(schedule, schedule.getBeginTime(), schedule.getEndTime(), schedule.getId());
         if(count>0){
              throw new ScheduleConflictException(MessageConstant.SCHEDULE_TIME_CONFLICT);
          }
-        //TODOscheduleseatMapper表搜索，若count>0则抛异常
-
+        //查找是否有场次售出
+        int cnt =scheduleSeatMapper.countSold(schedule);
+        if(cnt>0){
+            throw new BaseException(MessageConstant.SCHEDULE_ON_SALE);
+        }
+        scheduleMapper.update(schedule);
+        //是否更新排片将影厅id更新，更新则将schedule_seat表更新
+        if(!old.getHallId().equals(schedule.getHallId())){
+            scheduleSeatMapper.deleteBatch(schedule.getId());
+            scheduleSeatMapper.insertByHallId(schedule.getId(),schedule.getHallId());
+        }
     }
 }

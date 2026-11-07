@@ -26,6 +26,9 @@
         where ss.schedule_id = #{scheduleId}
         order by s.row_num, s.col_num
     </select>
+    <select id="countSold" resultType="java.lang.Integer">
+        select count(DISTINCT schedule_seat.schedule_id) from schedule_seat where status>0 and schedule_id=#{scheduleId}
+    </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功 -->
     <update id="lockSeat">

@@ -8,6 +8,7 @@ import com.cinema.enumeration.OperationType;
 import com.cinema.vo.ScheduleVO;
 import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -57,4 +58,18 @@ public interface ScheduleMapper {
      * @return
      */
     ScheduleVO getVOById(Schedule schedule);
+
+    /**
+     * 修改影片
+     * @param schedule
+     */
+    void update(Schedule schedule);
+
+    /**
+     * 通过id查询排片
+     * @param id
+     * @return
+     */
+    @Select("select * from schedule where id=#{id}")
+    Schedule getById(Long id);
 }
