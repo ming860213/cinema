@@ -69,4 +69,12 @@
         and s.status=1
         </where>
     </select>
+    <select id="getCountByIds" resultType="java.lang.Integer">
+        select count(id) from schedule where hall_id in <foreach collection="hallIds" open="(" close=")" item="hallId" separator=",">
+        #{hallId}
+    </foreach>
+    </select>
+    <select id="getIfScheduled" resultType="Integer">
+    select count(id) from schedule where status=1 and end_time &gt;now() and hall_id=#{hallId}
+    </select>
 </mapper>

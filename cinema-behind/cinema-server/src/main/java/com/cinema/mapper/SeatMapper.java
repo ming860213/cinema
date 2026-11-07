@@ -17,7 +17,20 @@ public interface SeatMapper {
 
     /**
      * 根据影厅id删除座位
+     * @param hallIds
+     */
+    void deleteByHallIds(List<Long>hallIds);
+
+    /**
+     * 获取座位id
+     * @param hallIds
+     * @return
+     */
+    List<Long> getIdsByHallIds(List<Long> hallIds);
+
+    /**
+     * 根据影厅id删除座位
      * @param hallId
      */
-    void deleteByHallId(Long hallId);
+    void deleteByHallId(@Param("hallId") Long hallId);
 }

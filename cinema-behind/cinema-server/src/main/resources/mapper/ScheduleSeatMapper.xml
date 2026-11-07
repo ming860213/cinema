@@ -16,6 +16,11 @@
         #{scheduleId}
     </foreach>
     </delete>
+    <delete id="deleteBatchBySeatIds">
+        delete from schedule_seat where seat_id in <foreach collection="seatIds" open="(" close=")" item="seatId" separator=",">
+        #{seatId}
+    </foreach>
+    </delete>
 
     <!-- 场次座位图，联表查出座位布局信息 -->
     <select id="listByScheduleId" resultType="com.cinema.vo.ScheduleSeatVO">

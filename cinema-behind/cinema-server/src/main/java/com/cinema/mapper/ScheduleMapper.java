@@ -96,4 +96,20 @@ public interface ScheduleMapper {
      * @return
      */
     List<ScheduleVO> list(Schedule schedule, LocalDate date, LocalDate nextDate);
+
+    /**
+     * 搜索是否有排片
+     * @param hallId
+     * @return
+     */
+     Integer getIfScheduled(Long hallId);
+
+    /**
+     * 查询所有排片
+     * @param hallIds
+     * @return
+     */
+    int getCountByIds(List<Long> hallIds);
+
+    int countOnScheduled(Long id);
 }

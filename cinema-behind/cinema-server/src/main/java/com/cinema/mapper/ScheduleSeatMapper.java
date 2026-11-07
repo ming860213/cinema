@@ -85,4 +85,10 @@ public interface ScheduleSeatMapper {
      * @param ids
      */
     void deleteBatch( List<Long> ids);
+
+    /**
+     * 批量删除
+     * @param seatIds
+     */
+    void deleteBatchBySeatIds(List<Long> seatIds);
 }

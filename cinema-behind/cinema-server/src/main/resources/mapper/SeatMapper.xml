@@ -14,7 +14,18 @@
         </foreach>
     </insert>
 
-    <delete id="deleteByHallId">
-        delete from seat where hall_id = #{hallId}
+
+    <delete id="deleteByHallIds">
+        delete from seat where hall_id in <foreach collection="hallIds" separator="," item="hallId" close=")" open="(">
+        #{hallId}
+    </foreach>
     </delete>
+    <delete id="deleteByHallId">
+        delete from seat where hall_id=#{hallId}
+    </delete>
+    <select id="getIdsByHallIds" resultType="java.lang.Long">
+        select id from seat where hall_id in <foreach collection="hallIds" separator="," item="hallId" close=")" open="(">
+        #{hallId}
+    </foreach>
+    </select>
 </mapper>
