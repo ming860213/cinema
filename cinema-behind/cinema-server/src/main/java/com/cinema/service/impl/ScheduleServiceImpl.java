@@ -116,7 +116,7 @@ public class ScheduleServiceImpl implements ScheduleService {
         scheduleMapper.update(schedule);
         //是否更新排片将影厅id更新，更新则将schedule_seat表更新
         if(!old.getHallId().equals(schedule.getHallId())){
-            scheduleSeatMapper.deleteBatch(schedule.getId());
+            scheduleSeatMapper.delete(schedule.getId());
             scheduleSeatMapper.insertByHallId(schedule.getId(),schedule.getHallId());
         }
     }
