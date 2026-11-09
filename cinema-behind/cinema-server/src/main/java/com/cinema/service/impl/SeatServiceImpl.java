@@ -89,6 +89,9 @@ public class SeatServiceImpl implements SeatService {
             throw new BaseException(MessageConstant.HALL_NOT_FOUND);
         }
         List<SeatVO>seatVOList=seatMapper.list(hallId);
+        if(seatVOList.isEmpty()){
+            throw new BaseException(MessageConstant.SEAT_NOT_FOUND);
+        }
         for(SeatVO sv:seatVOList){
             if(sv.getType().equals(TypeConstant.NORMAL)){
                 sv.setTypeName(TypeConstant.NORMAL_SEAT);
