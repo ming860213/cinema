@@ -136,6 +136,7 @@ public class SeatServiceImpl implements SeatService {
      */
     public void update(SeatDTO seatDTO) {
         Seat oldSeat=seatMapper.getById(seatDTO.getHallId());
+        //检查座位是否存在
         if(oldSeat==null){
             throw new BaseException(MessageConstant.SEAT_NOT_FOUND);
         }
