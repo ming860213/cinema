@@ -9,6 +9,7 @@ import com.cinema.vo.SeatVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.*;
@@ -58,6 +59,12 @@ public class SeatController {
     @ApiOperation(value = "按影厅查询座位")
     public Result<List<SeatVO>>list(Long hallId){
         List<SeatVO>seatVOList=seatService.list(hallId);
+        return Result.success();
+    }
+    @GetMapping("/{id}")
+    @ApiOperation(value = "查询座位详情")
+    public Result<SeatVO>getSeatById(@PathVariable Long id){
+        SeatVO seatVO=seatService.getSeatById(id);
         return Result.success();
     }
 }

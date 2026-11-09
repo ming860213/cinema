@@ -28,4 +28,11 @@ public interface SeatService {
      * @return
      */
     List<SeatVO> list(Long hallId);
+
+    /**
+     * 查询座位详情
+     * @param id
+     * @return
+     */
+    SeatVO getSeatById(Long id);
 }

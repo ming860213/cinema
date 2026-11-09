@@ -50,6 +50,12 @@
     order by create_time desc
     </select>
     <select id="list" resultType="com.cinema.vo.SeatVO">
-        select s.*,h.name as hallName  from seat s left join hall h on s.hall_id=h.id where hall_id=#{hallId} order by col_num desc
+        select s.*,h.name as hallName  from seat s left join hall h on s.hall_id=h.id where s.hall_id=#{hallId} order by col_num desc
+    </select>
+    <select id="getById" resultType="com.cinema.entity.Seat">
+        select * from seat where id=#{id}
+    </select>
+    <select id="getVOById" resultType="com.cinema.vo.SeatVO">
+        select s.*,h.name as hallName from seat s left join hall h on s.hall_id = h.id where s.id=#{id}
     </select>
 </mapper>

@@ -105,4 +105,28 @@ public class SeatServiceImpl implements SeatService {
         }
         return seatVOList;
     }
+
+    /**
+     * 查询座位详情
+     * @param id
+     * @return
+     */
+    public SeatVO getSeatById(Long id) {
+        Seat seat=seatMapper.getById(id);
+        if(seat==null){
+            throw new BaseException(MessageConstant.SEAT_NOT_FOUND);
+        }
+
+        SeatVO seatVO=seatMapper.getVOById(id);
+        if(seat.getType().equals(TypeConstant.NORMAL)){
+            seatVO.setTypeName(TypeConstant.NORMAL_SEAT);
+        }
+        else if(seat.getType().equals(TypeConstant.VIP)){
+            seatVO.setTypeName(TypeConstant.VIP_SEAT);
+        }
+        else if(seat.getType().equals(TypeConstant.GREATER)){
+            seatVO.setTypeName(TypeConstant.GREATER_SEAT);
+        }
+        return seatVO;
+    }
 }

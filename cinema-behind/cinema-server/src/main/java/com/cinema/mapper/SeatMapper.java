@@ -84,4 +84,18 @@ public interface SeatMapper {
      * @return
      */
     List<SeatVO> list(Long hallId);
+
+    /**
+     * 查询座位详情
+     * @param id
+     * @return
+     */
+    Seat getById(Long id);
+
+    /**
+     * 查询VO
+     * @param id
+     * @return
+     */
+    SeatVO getVOById(Long id);
 }
