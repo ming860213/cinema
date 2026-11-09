@@ -146,6 +146,7 @@ public class SeatServiceImpl implements SeatService {
         if(seat.getColNum()>hall.getColCount()||seat.getRowNum()>hall.getRowCount()||seat.getColNum()<1||seat.getRowNum()<1){
             throw new BaseException(MessageConstant.SEAT_INSERT_ERROR);
         }
+        //检查座位是否售出
         if(oldSeat.getStatus()>0){
             throw new BaseException(MessageConstant.SEAT_ON_SALE);
         }
