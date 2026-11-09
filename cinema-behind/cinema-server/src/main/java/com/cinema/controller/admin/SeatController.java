@@ -5,12 +5,15 @@ import com.cinema.dto.SeatPageQueryDTO;
 import com.cinema.result.PageResult;
 import com.cinema.result.Result;
 import com.cinema.service.SeatService;
+import com.cinema.vo.SeatVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController("adminSeatController")
 @RequestMapping("/admin/seat")
@@ -44,5 +47,17 @@ public class SeatController {
         log.info("座位分页查询：{}",seatPageQueryDTO);
         PageResult pageResult = seatService.pageQuery(seatPageQueryDTO);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 按影厅查询座位
+     * @param hallId
+     * @return
+     */
+    @GetMapping("/list")
+    @ApiOperation(value = "按影厅查询座位")
+    public Result<List<SeatVO>>list(Long hallId){
+
+        return Result.success();
     }
 }
