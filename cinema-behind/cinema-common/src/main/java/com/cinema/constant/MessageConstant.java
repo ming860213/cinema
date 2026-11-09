@@ -31,4 +31,5 @@ public class MessageConstant {
     public static final String SCHEDULE_NOT_FOUND = "排片不存在";
     public static final String SCHEDULE_ON_SALE = "场次已售出";
     public static final String SEAT_NOT_FOUND = "座位不存在";
+    public static final String SEAT_INSERT_ERROR = "座位插入信息有误";
 }

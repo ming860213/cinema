@@ -7,6 +7,7 @@ import com.cinema.enumeration.OperationType;
 import com.cinema.vo.HallVO;
 import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -60,4 +61,13 @@ public interface HallMapper {
      * @return
      */
     Hall lockById(Long hallId);
+
+    /**
+     * 根据id查询信息
+     *
+     * @param Id
+     * @return
+     */
+    @Select("select * from hall where id=#{id}")
+    Hall getByHallId(Long Id);
 }

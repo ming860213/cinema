@@ -3,6 +3,7 @@ package com.cinema.mapper;
 import com.cinema.entity.Seat;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -33,4 +34,13 @@ public interface SeatMapper {
      * @param hallId
      */
     void deleteByHallId(@Param("hallId") Long hallId);
+
+    /**
+     * 根据影厅id查询座位
+     *
+     * @param hallId
+     * @return
+     */
+    @Select("select * from seat where hall_id=#{hallId}")
+    Seat getByHallId(Long hallId);
 }
