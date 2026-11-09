@@ -35,4 +35,10 @@ public interface SeatService {
      * @return
      */
     SeatVO getSeatById(Long id);
+
+    /**
+     * 修改座位
+     * @param seatDTO
+     */
+    void update(SeatDTO seatDTO);
 }

@@ -129,4 +129,26 @@ public class SeatServiceImpl implements SeatService {
         }
         return seatVO;
     }
+
+    /**
+     * 修改座位
+     * @param seatDTO
+     */
+    public void update(SeatDTO seatDTO) {
+        Seat oldSeat=seatMapper.getById(seatDTO.getHallId());
+        if(oldSeat==null){
+            throw new BaseException(MessageConstant.SEAT_NOT_FOUND);
+        }
+        Seat seat=new Seat();
+        BeanUtils.copyProperties(seatDTO,seat);
+        Hall hall=hallMapper.getByHallId(seat.getHallId());
+        //检查座位信息是否有误
+        if(seat.getColNum()>hall.getColCount()||seat.getRowNum()>hall.getRowCount()||seat.getColNum()<1||seat.getRowNum()<1){
+            throw new BaseException(MessageConstant.SEAT_INSERT_ERROR);
+        }
+        if(oldSeat.getStatus()>0){
+            throw new BaseException(MessageConstant.SEAT_ON_SALE);
+        }
+
+    }
 }

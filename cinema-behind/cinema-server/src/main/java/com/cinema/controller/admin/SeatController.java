@@ -73,4 +73,16 @@ public class SeatController {
         SeatVO seatVO=seatService.getSeatById(id);
         return Result.success();
     }
+
+    /**
+     * 修改座位
+     * @param seatDTO
+     * @return
+     */
+    @PutMapping
+    @ApiOperation(value = "修改座位")
+    public Result update(@RequestBody SeatDTO seatDTO){
+        seatService.update(seatDTO);
+        return Result.success();
+    }
 }
