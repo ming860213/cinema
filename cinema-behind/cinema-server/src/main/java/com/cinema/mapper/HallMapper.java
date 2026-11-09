@@ -70,4 +70,10 @@ public interface HallMapper {
      */
     @Select("select * from hall where id=#{id}")
     Hall getByHallId(Long Id);
+
+    /**
+     * 列数加1
+     * @param hallId
+     */
+    void increaseCol(Long hallId);
 }

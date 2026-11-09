@@ -9,6 +9,7 @@ import com.cinema.mapper.HallMapper;
 import com.cinema.mapper.SeatMapper;
 import com.cinema.service.SeatService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,6 +29,10 @@ public class SeatServiceImpl implements SeatService {
     @Transactional
     public void save(SeatDTO seatDTO) {
          Hall hall=hallMapper.getByHallId(seatDTO.getHallId());
+         //进行锁处理
+         hallMapper.lockById(seatDTO.getHallId());
+         Seat seat=new Seat();
+         BeanUtils.copyProperties(seatDTO,seat);
          if(hall==null){
              throw new BaseException(MessageConstant.HALL_NOT_FOUND);
          }
@@ -35,8 +40,12 @@ public class SeatServiceImpl implements SeatService {
              throw new BaseException(MessageConstant.SEAT_INSERT_ERROR);
          }
          //TODO 排号不用更改，用sql语句对列进行+1操作，先对排片进行搜索，若有后续排片售出，则抛异常
-
-        //TODO 修改seatName
-
+         seatMapper.shiftSeat(seatDTO.getHallId(),seatDTO.getColNum(),seatDTO.getRowNum());
+        //插入新座位
+         seatMapper.insert(seat);
+         //重算座位名字
+         seatMapper.refreshSeatName(seatDTO.getHallId(),seatDTO.getRowNum());
+         //影厅列数+1
+         hallMapper.increaseCol(seatDTO.getHallId());
     }
 }

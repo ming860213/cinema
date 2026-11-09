@@ -20,6 +20,9 @@
         </set>
         where id=#{id}
     </update>
+    <update id="increaseCol">
+        update hall set col_count=col_count+1 where id=#{hallId}
+    </update>
     <delete id="deleteBatch">
         delete from hall where id in
         <foreach collection="ids" item="id" separator=",">

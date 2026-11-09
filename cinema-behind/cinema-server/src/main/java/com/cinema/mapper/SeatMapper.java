@@ -1,6 +1,8 @@
 package com.cinema.mapper;
 
+import com.cinema.annotation.AutoFill;
 import com.cinema.entity.Seat;
+import com.cinema.enumeration.OperationType;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -43,4 +45,26 @@ public interface SeatMapper {
      */
     @Select("select * from seat where hall_id=#{hallId}")
     Seat getByHallId(Long hallId);
+
+    /**
+     * 移动座位
+     * @param hallId
+     * @param colNum
+     * @param rowNum
+     */
+    void shiftSeat(Long hallId, Integer colNum, Integer rowNum);
+
+    /**
+     * 插入座位
+     * @param seat
+     */
+    @AutoFill(OperationType.INSERT)
+    void insert(Seat seat);
+
+    /**
+     * 重算座位名
+     * @param hallId
+     * @param rowNum
+     */
+    void refreshSeatName(Long hallId, Integer rowNum);
 }

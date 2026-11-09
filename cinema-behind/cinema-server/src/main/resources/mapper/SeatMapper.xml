@@ -13,6 +13,18 @@
              #{seat.createUser}, #{seat.updateUser})
         </foreach>
     </insert>
+    <insert id="insert">
+        insert into seat (hall_id, row_num, col_num, seat_name, type, status, create_time, update_time, create_user, update_user)
+        VALUES (#{hallId},#{rowNum},#{colNum},#{seatName},#{type},#{status},#{createTime},#{updateTime},#{createUser},#{updateUser})
+
+    </insert>
+    <update id="shiftSeat">
+        update seat set col_num=col_num+1 where hall_id=#{hallId} and row_num=#{rowNum} and col_num &gt;#{colNum}
+        order by col_num desc
+    </update>
+    <update id="refreshSeatName">
+        update seat set seat_name=concat(row_num,'排',col_num,'座') where hall_id=#{hallId} and row_num=#{rowNum}
+    </update>
 
 
     <delete id="deleteByHallIds">
