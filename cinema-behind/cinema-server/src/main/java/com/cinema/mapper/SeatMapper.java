@@ -77,4 +77,11 @@ public interface SeatMapper {
      * @return
      */
     Page<SeatVO> pageQuery(SeatPageQueryDTO seatPageQueryDTO);
+
+    /**
+     * 通过影厅查询座位
+     * @param hallId
+     * @return
+     */
+    List<SeatVO> list(Long hallId);
 }

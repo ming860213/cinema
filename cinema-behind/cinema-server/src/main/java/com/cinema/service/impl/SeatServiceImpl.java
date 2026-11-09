@@ -1,6 +1,7 @@
 package com.cinema.service.impl;
 
 import com.cinema.constant.MessageConstant;
+import com.cinema.constant.TypeConstant;
 import com.cinema.dto.SeatDTO;
 import com.cinema.dto.SeatPageQueryDTO;
 import com.cinema.entity.Hall;
@@ -20,6 +21,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @Slf4j
@@ -73,5 +76,30 @@ public class SeatServiceImpl implements SeatService {
         PageHelper.startPage(seatPageQueryDTO.getPage(), seatPageQueryDTO.getPageSize());
         Page<SeatVO>page=seatMapper.pageQuery(seatPageQueryDTO);
         return new PageResult(page.getTotal(),page.getResult());
+    }
+
+    /**
+     * 按影厅查询
+     * @param hallId
+     * @return
+     */
+    public List<SeatVO> list(Long hallId) {
+        Hall hall = hallMapper.getById(hallId);
+        if(hall==null){
+            throw new BaseException(MessageConstant.HALL_NOT_FOUND);
+        }
+        List<SeatVO>seatVOList=seatMapper.list(hallId);
+        for(SeatVO sv:seatVOList){
+            if(sv.getType().equals(TypeConstant.NORMAL)){
+                sv.setTypeName(TypeConstant.NORMAL_SEAT);
+            }
+            else if(sv.getType().equals(TypeConstant.VIP)){
+                sv.setTypeName(TypeConstant.VIP_SEAT);
+            }
+            else if(sv.getType().equals(TypeConstant.GREATER)){
+                sv.setTypeName(TypeConstant.GREATER_SEAT);
+            }
+        }
+        return seatVOList;
     }
 }

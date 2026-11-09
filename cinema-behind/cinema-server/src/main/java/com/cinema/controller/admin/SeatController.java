@@ -57,7 +57,7 @@ public class SeatController {
     @GetMapping("/list")
     @ApiOperation(value = "按影厅查询座位")
     public Result<List<SeatVO>>list(Long hallId){
-
+        List<SeatVO>seatVOList=seatService.list(hallId);
         return Result.success();
     }
 }

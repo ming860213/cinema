@@ -3,6 +3,9 @@ package com.cinema.service;
 import com.cinema.dto.SeatDTO;
 import com.cinema.dto.SeatPageQueryDTO;
 import com.cinema.result.PageResult;
+import com.cinema.vo.SeatVO;
+
+import java.util.List;
 
 public interface SeatService {
 
@@ -18,4 +21,11 @@ public interface SeatService {
      * @return
      */
     PageResult pageQuery(SeatPageQueryDTO seatPageQueryDTO);
+
+    /**
+     * 按影厅查询座位
+     * @param hallId
+     * @return
+     */
+    List<SeatVO> list(Long hallId);
 }
