@@ -61,6 +61,12 @@ public class SeatController {
         List<SeatVO>seatVOList=seatService.list(hallId);
         return Result.success();
     }
+
+    /**
+     * 查询座位详情
+     * @param id
+     * @return
+     */
     @GetMapping("/{id}")
     @ApiOperation(value = "查询座位详情")
     public Result<SeatVO>getSeatById(@PathVariable Long id){
