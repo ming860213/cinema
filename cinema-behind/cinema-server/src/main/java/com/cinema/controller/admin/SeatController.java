@@ -1,15 +1,16 @@
 package com.cinema.controller.admin;
 
 import com.cinema.dto.SeatDTO;
+import com.cinema.dto.SeatPageQueryDTO;
+import com.cinema.result.PageResult;
 import com.cinema.result.Result;
 import com.cinema.service.SeatService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.web.bind.annotation.*;
 
 @RestController("adminSeatController")
 @RequestMapping("/admin/seat")
@@ -26,8 +27,22 @@ public class SeatController {
      */
     @PostMapping
     @ApiOperation(value = "新增座位")
-    public Result save(SeatDTO seatDTO) {
+    public Result save(@RequestBody SeatDTO seatDTO) {
+        log.info("新增座位：{}",seatDTO);
         seatService.save(seatDTO);
         return Result.success();
+    }
+
+    /**
+     * 座位分页查询
+     * @param seatPageQueryDTO
+     * @return
+     */
+    @GetMapping("/page")
+    @ApiOperation(value = "座位分页查询")
+    public Result<PageResult>pageQuery(@RequestBody SeatPageQueryDTO seatPageQueryDTO) {
+        log.info("座位分页查询：{}",seatPageQueryDTO);
+        PageResult pageResult = seatService.pageQuery(seatPageQueryDTO);
+        return Result.success(pageResult);
     }
 }

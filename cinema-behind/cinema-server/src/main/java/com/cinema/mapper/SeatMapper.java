@@ -1,8 +1,11 @@
 package com.cinema.mapper;
 
 import com.cinema.annotation.AutoFill;
+import com.cinema.dto.SeatPageQueryDTO;
 import com.cinema.entity.Seat;
 import com.cinema.enumeration.OperationType;
+import com.cinema.vo.SeatVO;
+import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -67,4 +70,11 @@ public interface SeatMapper {
      * @param rowNum
      */
     void refreshSeatName(Long hallId, Integer rowNum);
+
+    /**
+     * 分页查询
+     * @param seatPageQueryDTO
+     * @return
+     */
+    Page<SeatVO> pageQuery(SeatPageQueryDTO seatPageQueryDTO);
 }

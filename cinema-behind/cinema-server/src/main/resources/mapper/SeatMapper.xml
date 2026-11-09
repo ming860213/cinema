@@ -40,4 +40,13 @@
         #{hallId}
     </foreach>
     </select>
+    <select id="pageQuery" resultType="com.cinema.vo.SeatVO">
+        select * from seat <where>
+        <if test="status !=null">and status=#{status}</if>
+        <if test="hallId !=null">and hall_id=#{hallId}</if>
+        <if test="type !=null">and type=#{type}</if>
+        <if test="rowNum !=null">and row_num=#{rowNum}</if>
+    </where>
+    order by create_time desc
+    </select>
 </mapper>

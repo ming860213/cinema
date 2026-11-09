@@ -2,12 +2,17 @@ package com.cinema.service.impl;
 
 import com.cinema.constant.MessageConstant;
 import com.cinema.dto.SeatDTO;
+import com.cinema.dto.SeatPageQueryDTO;
 import com.cinema.entity.Hall;
 import com.cinema.entity.Seat;
 import com.cinema.exception.BaseException;
 import com.cinema.mapper.HallMapper;
 import com.cinema.mapper.SeatMapper;
+import com.cinema.result.PageResult;
 import com.cinema.service.SeatService;
+import com.cinema.vo.SeatVO;
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,5 +52,16 @@ public class SeatServiceImpl implements SeatService {
          seatMapper.refreshSeatName(seatDTO.getHallId(),seatDTO.getRowNum());
          //影厅列数+1
          hallMapper.increaseCol(seatDTO.getHallId());
+    }
+
+    /**
+     * 座位分页查询
+     * @param seatPageQueryDTO
+     * @return
+     */
+    public PageResult pageQuery(SeatPageQueryDTO seatPageQueryDTO) {
+        PageHelper.startPage(seatPageQueryDTO.getPage(), seatPageQueryDTO.getPageSize());
+        Page<SeatVO>page=seatMapper.pageQuery(seatPageQueryDTO);
+        return new PageResult(page.getTotal(),page.getResult());
     }
 }
