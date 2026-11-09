@@ -46,9 +46,10 @@
     </foreach>
     </select>
     <select id="countSoldByHallFuture" resultType="java.lang.Integer">
-        select count(*) from schedule
-        where hall_id = #{hallId} and status = 1
-          and begin_time &lt;= now() and end_time &gt; now()
+        select count(*) from schedule_seat
+        left join schedule on schedule.id = schedule_seat.schedule_id
+        where schedule.hall_id = #{hallId} and schedule.status = 1
+          and schedule.begin_time &gt;= now() and schedule_seat.status in(1,2)
     </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功 -->

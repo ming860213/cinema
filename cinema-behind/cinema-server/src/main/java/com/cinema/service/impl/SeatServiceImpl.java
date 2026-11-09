@@ -7,6 +7,8 @@ import com.cinema.entity.Hall;
 import com.cinema.entity.Seat;
 import com.cinema.exception.BaseException;
 import com.cinema.mapper.HallMapper;
+import com.cinema.mapper.ScheduleMapper;
+import com.cinema.mapper.ScheduleSeatMapper;
 import com.cinema.mapper.SeatMapper;
 import com.cinema.result.PageResult;
 import com.cinema.service.SeatService;
@@ -26,6 +28,10 @@ public class SeatServiceImpl implements SeatService {
     private SeatMapper seatMapper;
     @Autowired
     private HallMapper hallMapper;
+    @Autowired
+    private ScheduleMapper scheduleMapper;
+    @Autowired
+    private ScheduleSeatMapper scheduleSeatMapper;
 
     /**
      * 新增座位
@@ -44,8 +50,12 @@ public class SeatServiceImpl implements SeatService {
          if(seatDTO.getColNum()>hall.getColCount()||seatDTO.getRowNum()>hall.getRowCount()||seatDTO.getColNum()<1||seatDTO.getRowNum()<1){
              throw new BaseException(MessageConstant.SEAT_INSERT_ERROR);
          }
-         //TODO 排号不用更改，用sql语句对列进行+1操作，先对排片进行搜索，若有后续排片售出，则抛异常
-         seatMapper.shiftSeat(seatDTO.getHallId(),seatDTO.getColNum(),seatDTO.getRowNum());
+         //排号不用更改，用sql语句对列进行+1操作，先对排片进行搜索，若有后续排片售出，则抛异常
+        int count = scheduleSeatMapper.countSoldByHallFuture(seatDTO.getHallId());
+         if(count>0){
+             throw new BaseException(MessageConstant.HALL_MOVIE_ON_SALE);
+         }
+        seatMapper.shiftSeat(seatDTO.getHallId(),seatDTO.getColNum(),seatDTO.getRowNum());
         //插入新座位
          seatMapper.insert(seat);
          //重算座位名字

@@ -148,7 +148,7 @@ public class HallServiceImpl implements HallService {
             //beginTime去比较现在时间，>则将状态改掉TODO
             int sold = scheduleSeatMapper.countSoldByHallFuture(id);
             if (sold > 0) {
-                throw new BaseException("该影厅未来场次存在已售票，请先处理订单");
+                throw new BaseException(MessageConstant.HALL_MOVIE_ON_SALE);
             }
 
             scheduleMapper.updateStatusAfterNow(schedule);

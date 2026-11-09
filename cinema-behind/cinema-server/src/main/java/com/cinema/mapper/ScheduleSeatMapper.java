@@ -101,7 +101,7 @@ public interface ScheduleSeatMapper {
 
     /**
      * 释放所有未来场次座位
-     * @param id
+     * @param hallId
      */
-    void releaseByHallFuture(Long id);
+    void releaseByHallFuture(Long hallId);
 }
