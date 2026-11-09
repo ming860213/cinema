@@ -147,10 +147,17 @@ public class SeatServiceImpl implements SeatService {
         if(seat.getColNum()>hall.getColCount()||seat.getRowNum()>hall.getRowCount()||seat.getColNum()<1||seat.getRowNum()<1){
             throw new BaseException(MessageConstant.SEAT_INSERT_ERROR);
         }
+        Seat scheduleSeat=scheduleSeatMapper.getBySeatIdFuture(seatDTO);
         //检查座位是否售出
-        if(oldSeat.getStatus()>0){
+        if(scheduleSeat.getStatus()>0){
             throw new BaseException(MessageConstant.SEAT_ON_SALE);
         }
-
+        //检查修改的座位是否占用其他座位
+        int exist = seatMapper.ifExist(seat.getSeatName());
+        if(exist>0){
+            throw new BaseException(MessageConstant.SEAT_UPDATE_ERROR);
+        }
+        //修改座位
+        seatMapper.update();
     }
 }

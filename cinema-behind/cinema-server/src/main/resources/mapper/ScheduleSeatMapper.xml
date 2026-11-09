@@ -51,6 +51,9 @@
         where schedule.hall_id = #{hallId} and schedule.status = 1
           and schedule.begin_time &gt;= now() and schedule_seat.status in(1,2)
     </select>
+    <select id="getBySeatIdFuture" resultType="com.cinema.entity.Seat">
+        select
+    </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功 -->
     <update id="lockSeat">

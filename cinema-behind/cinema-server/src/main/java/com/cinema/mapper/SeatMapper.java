@@ -98,4 +98,10 @@ public interface SeatMapper {
      * @return
      */
     SeatVO getVOById(Long id);
+
+    /**
+     * 查找是否存在座位
+     * @param seatName
+     */
+    int ifExist(String seatName);
 }

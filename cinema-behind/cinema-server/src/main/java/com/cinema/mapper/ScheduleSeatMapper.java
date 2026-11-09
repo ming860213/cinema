@@ -1,6 +1,8 @@
 package com.cinema.mapper;
 
+import com.cinema.dto.SeatDTO;
 import com.cinema.entity.Schedule;
+import com.cinema.entity.Seat;
 import com.cinema.vo.ScheduleSeatVO;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
@@ -104,4 +106,11 @@ public interface ScheduleSeatMapper {
      * @param hallId
      */
     void releaseByHallFuture(Long hallId);
+
+    /**
+     * 查找后来排片座位是否售出
+     * @param seatDTO
+     * @return
+     */
+    Seat getBySeatIdFuture(SeatDTO seatDTO);
 }

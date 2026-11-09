@@ -34,4 +34,5 @@ public class MessageConstant {
     public static final String SEAT_INSERT_ERROR = "座位插入信息有误";
     public static final String HALL_MOVIE_ON_SALE = "该影厅未来场次存在已售票";
     public static final String SEAT_ON_SALE = "座位已售出";
+    public static final String SEAT_UPDATE_ERROR = "座位修改错误";
 }

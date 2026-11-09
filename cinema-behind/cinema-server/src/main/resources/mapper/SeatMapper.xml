@@ -58,4 +58,7 @@
     <select id="getVOById" resultType="com.cinema.vo.SeatVO">
         select s.*,h.name as hallName from seat s left join hall h on s.hall_id = h.id where s.id=#{id}
     </select>
+    <select id="ifExist" resultType="int">
+        select count(seat_name) from seat where seat_name=#{seat_name};
+    </select>
 </mapper>
