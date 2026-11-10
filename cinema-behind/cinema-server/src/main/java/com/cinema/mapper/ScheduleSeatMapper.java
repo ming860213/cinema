@@ -107,12 +107,6 @@ public interface ScheduleSeatMapper {
      */
     void releaseByHallFuture(Long hallId);
 
-
-    /**
-     * 修改排片座位
-     * @param seat
-     */
-    void updateSeat(Seat seat);
     /**
      * 查找后来排片座位是否售出
      * @param seatId

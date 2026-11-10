@@ -124,9 +124,4 @@
         where hall_id = #{hallId} and status = 1
           and begin_time &gt; now()
     </update>
-    <update id="updateSeat">
-        update schedule_seat <set>
-        <if test="s"
-    </set>
-    </update>
 </mapper>
