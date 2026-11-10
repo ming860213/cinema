@@ -101,7 +101,14 @@ public interface SeatMapper {
 
     /**
      * 查找是否存在座位
-     * @param seatName
+     * @param seat
      */
-    int ifExist(String seatName);
+    int ifExist(Seat seat);
+
+    /**
+     * 修改座位
+     * @param seat
+     */
+    @AutoFill(OperationType.INSERT)
+    void update(Seat seat);
 }

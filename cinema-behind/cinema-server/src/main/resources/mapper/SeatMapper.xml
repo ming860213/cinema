@@ -25,6 +25,19 @@
     <update id="refreshSeatName">
         update seat set seat_name=concat(row_num,'排',col_num,'座') where hall_id=#{hallId} and row_num=#{rowNum}
     </update>
+    <update id="update">
+        update seat <set>
+        <if test="type !=null">type=#{type},</if>
+        <if test="rowNum!=null">row_num=#{rowNum},</if>
+        <if test="status!=null">status=#{status},</if>
+        <if test="colNum!=null">col_num=#{colNum},</if>
+        <if test="seatName!=null">seat_name=#{seatName},</if>
+        <if test="updateTime!=null">update_time=#{updateTime},</if>
+        <if test="updateUser!=null">update_user=#{updateUser},</if>
+    </set>
+        where id=#{id}
+
+    </update>
 
 
     <delete id="deleteByHallIds">
@@ -59,6 +72,6 @@
         select s.*,h.name as hallName from seat s left join hall h on s.hall_id = h.id where s.id=#{id}
     </select>
     <select id="ifExist" resultType="int">
-        select count(seat_name) from seat where seat_name=#{seat_name};
+        select count(*) from seat s where s.hall_id=#{hallId} and  s.status=1 and s.row_num=#{rowNum} and s.col_num=#{colNum} and id &lt;&gt;#{id};
     </select>
 </mapper>

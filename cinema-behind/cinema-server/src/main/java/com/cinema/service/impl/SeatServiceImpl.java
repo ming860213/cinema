@@ -2,9 +2,11 @@ package com.cinema.service.impl;
 
 import com.cinema.constant.MessageConstant;
 import com.cinema.constant.TypeConstant;
+import com.cinema.dto.ScheduleSeatDTO;
 import com.cinema.dto.SeatDTO;
 import com.cinema.dto.SeatPageQueryDTO;
 import com.cinema.entity.Hall;
+import com.cinema.entity.ScheduleSeat;
 import com.cinema.entity.Seat;
 import com.cinema.exception.BaseException;
 import com.cinema.mapper.HallMapper;
@@ -135,7 +137,7 @@ public class SeatServiceImpl implements SeatService {
      * @param seatDTO
      */
     public void update(SeatDTO seatDTO) {
-        Seat oldSeat=seatMapper.getById(seatDTO.getHallId());
+        Seat oldSeat=seatMapper.getById(seatDTO.getId());
         //检查座位是否存在
         if(oldSeat==null){
             throw new BaseException(MessageConstant.SEAT_NOT_FOUND);
@@ -147,17 +149,18 @@ public class SeatServiceImpl implements SeatService {
         if(seat.getColNum()>hall.getColCount()||seat.getRowNum()>hall.getRowCount()||seat.getColNum()<1||seat.getRowNum()<1){
             throw new BaseException(MessageConstant.SEAT_INSERT_ERROR);
         }
-        Seat scheduleSeat=scheduleSeatMapper.getBySeatIdFuture(seatDTO);
+        int count=scheduleSeatMapper.countBySeatIdFuture(seatDTO.getId());
         //检查座位是否售出
-        if(scheduleSeat.getStatus()>0){
+        if(count>0){
             throw new BaseException(MessageConstant.SEAT_ON_SALE);
         }
         //检查修改的座位是否占用其他座位
-        int exist = seatMapper.ifExist(seat.getSeatName());
+        int exist = seatMapper.ifExist(seat);
         if(exist>0){
             throw new BaseException(MessageConstant.SEAT_UPDATE_ERROR);
         }
         //修改座位
-        seatMapper.update();
+        seatMapper.update(seat);
+
     }
 }

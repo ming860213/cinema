@@ -51,8 +51,9 @@
         where schedule.hall_id = #{hallId} and schedule.status = 1
           and schedule.begin_time &gt;= now() and schedule_seat.status in(1,2)
     </select>
-    <select id="getBySeatIdFuture" resultType="com.cinema.entity.Seat">
-        select
+    <select id="countBySeatIdFuture" resultType="java.lang.Integer">
+        select count(*) from schedule_seat ss left join schedule s on ss.seat_id = s.id
+        where ss.seat_id=#{seatId} and s.status =1 and ss.status in (1,2) and s.end_time &gt;now()
     </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功 -->
@@ -103,5 +104,10 @@
         set status = 0, update_time = now()
         where hall_id = #{hallId} and status = 1
           and begin_time &gt; now()
+    </update>
+    <update id="updateSeat">
+        update schedule_seat <set>
+        <if test="s"
+    </set>
     </update>
 </mapper>
