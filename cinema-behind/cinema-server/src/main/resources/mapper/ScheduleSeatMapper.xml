@@ -11,6 +11,25 @@
         where s.hall_id = #{hallId}
           and s.status = 1
     </insert>
+    <insert id="insertFutureBySeats">
+        insert into schedule_seat
+        (schedule_id, seat_id, seat_name, status, create_time, create_user, update_time, update_user)
+        select s.id, t.id, t.seat_name, 0,
+        now(), #{userId}, now(), #{userId}
+        from schedule s
+        join seat t on t.hall_id = s.hall_id
+        where s.hall_id = #{hallId}
+        and s.status = 1
+        and s.end_time &gt; now()
+        and t.id in
+        <foreach collection="insertList" item="seat" open="(" close=")" separator=",">
+            #{seat.id}
+        </foreach>
+        and not exists (
+        select 1 from schedule_seat ss
+        where ss.schedule_id = s.id and ss.seat_id = t.id
+        )
+    </insert>
     <delete id="deleteBatch">
         delete from schedule_seat where schedule_id in <foreach collection="ids" item="scheduleId" separator="," open="(" close=")">
         #{scheduleId}

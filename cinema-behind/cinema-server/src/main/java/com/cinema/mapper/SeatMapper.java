@@ -47,7 +47,7 @@ public interface SeatMapper {
      * @return
      */
     @Select("select * from seat where hall_id=#{hallId}")
-    Seat getByHallId(Long hallId);
+    List<Seat> getByHallId(Long hallId);
 
     /**
      * 移动座位

@@ -1,12 +1,13 @@
 package com.cinema.service.impl;
 
 import com.cinema.constant.MessageConstant;
+import com.cinema.constant.StatusConstant;
 import com.cinema.constant.TypeConstant;
-import com.cinema.dto.ScheduleSeatDTO;
+import com.cinema.context.BaseContext;
+import com.cinema.dto.HallDTO;
 import com.cinema.dto.SeatDTO;
 import com.cinema.dto.SeatPageQueryDTO;
 import com.cinema.entity.Hall;
-import com.cinema.entity.ScheduleSeat;
 import com.cinema.entity.Seat;
 import com.cinema.exception.BaseException;
 import com.cinema.mapper.HallMapper;
@@ -24,7 +25,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -162,5 +167,53 @@ public class SeatServiceImpl implements SeatService {
         //修改座位
         seatMapper.update(seat);
 
+    }
+
+    /**
+     * 批量生成座位
+     * @param hallDTO
+     */
+    public void generateBatch(HallDTO hallDTO) {
+        Hall  oldhall=hallMapper.getByHallId(hallDTO.getId());
+        if(oldhall==null){
+            throw new BaseException(MessageConstant.HALL_NOT_FOUND);
+        }
+        if(hallDTO.getColCount()>oldhall.getColCount()){
+            throw new BaseException(MessageConstant.HALL_COLCOUNT_OVERFLOW);
+        }
+        if(hallDTO.getRowCount()>oldhall.getRowCount()){
+            throw new BaseException(MessageConstant.HALL_ROWCOUNT_OVERFLOW);
+        }
+        hallMapper.lockById(oldhall.getId());
+        // 查已有坐标，构建 "row_col" 集合
+        List<Seat> existSeats = seatMapper.getByHallId(oldhall.getId());
+        Set<String> existSet = existSeats.stream()
+                .map(s -> s.getRowNum() + "_" + s.getColNum())
+                .collect(Collectors.toSet());
+
+        //  差集：只生成缺失的座位
+        List<Seat> insertList = new ArrayList<>();
+        for (int row = 1; row <= hallDTO.getRowCount(); row++) {
+            for (int col = 1; col <= hallDTO.getColCount(); col++) {
+                if (existSet.contains(row + "_" + col)) continue;
+                Seat seat = Seat.builder().hallId(oldhall.getId())
+                                .rowNum(row)
+                                .colNum(col)
+                                .seatName(row+"排"+col+"座")
+                                .status(StatusConstant.ENABLE)
+                                .type(TypeConstant.NORMAL)
+                                .createTime(LocalDateTime.now())
+                                .updateTime(LocalDateTime.now())
+                                .createUser(BaseContext.getCurrentId())
+                                .updateUser(BaseContext.getCurrentId())
+                                .build();
+                insertList.add(seat);
+            }
+        }
+        if (insertList.isEmpty()) return;
+
+        seatMapper.insertBatch(insertList);
+
+        scheduleSeatMapper.insertFutureBySeats(oldhall.getId(), insertList,BaseContext.getCurrentId());
     }
 }

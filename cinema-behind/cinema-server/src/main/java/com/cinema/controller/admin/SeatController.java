@@ -1,5 +1,6 @@
 package com.cinema.controller.admin;
 
+import com.cinema.dto.HallDTO;
 import com.cinema.dto.SeatDTO;
 import com.cinema.dto.SeatPageQueryDTO;
 import com.cinema.result.PageResult;
@@ -84,5 +85,18 @@ public class SeatController {
     public Result update(@RequestBody SeatDTO seatDTO){
         seatService.update(seatDTO);
         return Result.success();
+    }
+
+    /**
+     * 批量生成座位
+     * @param hallDTO
+     * @return
+     */
+    @PutMapping("/generate")
+    @ApiOperation(value = "批量生成座位")
+    public Result generateBatch(@RequestBody HallDTO hallDTO){
+       seatService.generateBatch(hallDTO);
+       return Result.success();
+
     }
 }

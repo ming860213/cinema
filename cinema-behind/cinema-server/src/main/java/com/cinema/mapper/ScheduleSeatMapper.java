@@ -119,4 +119,11 @@ public interface ScheduleSeatMapper {
      * @return
      */
     int countBySeatIdFuture(Long seatId);
+
+    /**
+     * 为未来排片增加座位
+     * @param id
+     * @param insertList
+     */
+    void insertFutureBySeats(Long id, List<Seat> insertList,Long userId);
 }
