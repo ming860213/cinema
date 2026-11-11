@@ -9,7 +9,7 @@ import java.util.List;
  * 用户下单请求
  */
 @Data
-public class OrderCreateDTO implements Serializable {
+public class OrderDTO implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
