@@ -48,4 +48,10 @@ public interface SeatService {
      * @param seatDTO
      */
     void generateBatch(HallDTO seatDTO);
+
+    /**
+     * 批量删除座位
+     * @param ids
+     */
+    void deleteBatch(List<Long> ids);
 }

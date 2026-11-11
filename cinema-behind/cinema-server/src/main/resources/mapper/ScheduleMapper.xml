@@ -40,8 +40,8 @@
         <if test="selfId !=null"> and id &lt; &gt; #{selfId}</if>
     </select>
     <select id="countMovie" resultType="java.lang.Integer">
-        select count(id) from schedule where status=1 and<foreach collection="ids" item="movieId" separator=",">
-        movie_id=#{movieId}
+        select count(id) from schedule where status=1 and movie_id in<foreach collection="ids" item="movieId" separator=",">
+        #{movieId}
     </foreach>
     </select>
     <select id="pageQuery" resultType="com.cinema.vo.ScheduleVO">

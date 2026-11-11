@@ -10,6 +10,7 @@ import com.cinema.dto.SeatPageQueryDTO;
 import com.cinema.entity.Hall;
 import com.cinema.entity.Seat;
 import com.cinema.exception.BaseException;
+import com.cinema.exception.DeletionNotAllowedException;
 import com.cinema.mapper.HallMapper;
 import com.cinema.mapper.ScheduleMapper;
 import com.cinema.mapper.ScheduleSeatMapper;
@@ -215,5 +216,28 @@ public class SeatServiceImpl implements SeatService {
         seatMapper.insertBatch(insertList);
 
         scheduleSeatMapper.insertFutureBySeats(oldhall.getId(), insertList,BaseContext.getCurrentId());
+    }
+
+    /**
+     * 批量删除座位
+     * @param ids
+     */
+    public void deleteBatch(List<Long> ids) {
+        List<Seat>seats=new ArrayList<>();
+        for (Long id : ids) {
+            Seat seat = seatMapper.getById(id);
+            if(seat==null){
+                throw new BaseException(MessageConstant.SEAT_NOT_FOUND);
+            }
+            seats.add(seat);
+        }
+        for(Seat seat:seats){
+            int count = scheduleMapper.countOnScheduled(seat.getHallId());
+            if(count>0)
+            {
+                throw new DeletionNotAllowedException(MessageConstant.SEAT_ON_SALE);
+            }
+        }
+
     }
 }

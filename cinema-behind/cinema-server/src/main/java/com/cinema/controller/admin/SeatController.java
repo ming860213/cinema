@@ -97,6 +97,17 @@ public class SeatController {
     public Result generateBatch(@RequestBody HallDTO hallDTO){
        seatService.generateBatch(hallDTO);
        return Result.success();
+    }
 
+    /**
+     * 批量删除座位
+     * @param ids
+     * @return
+     */
+    @DeleteMapping
+    @ApiOperation(value = "批量删除座位")
+    public Result deleteBatch( List<Long> ids){
+        seatService.deleteBatch(ids);
+        return Result.success();
     }
 }
