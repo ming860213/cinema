@@ -48,6 +48,11 @@
     <delete id="deleteByHallId">
         delete from seat where hall_id=#{hallId}
     </delete>
+    <delete id="deleteBatch">
+        delete from seat where id in <foreach collection="ids" open="(" close=")" item="id" separator=",">
+        #{id}
+    </foreach>
+    </delete>
     <select id="getIdsByHallIds" resultType="java.lang.Long">
         select id from seat where hall_id in <foreach collection="hallIds" separator="," item="hallId" close=")" open="(">
         #{hallId}

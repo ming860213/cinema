@@ -120,4 +120,11 @@ public interface ScheduleSeatMapper {
      * @param insertList
      */
     void insertFutureBySeats(Long id, List<Seat> insertList,Long userId);
+
+    /**
+     * 查询座位ids是否在未来场次卖出
+     * @param ids
+     * @return
+     */
+    int countBySeatIdsFuture(List<Long> ids);
 }

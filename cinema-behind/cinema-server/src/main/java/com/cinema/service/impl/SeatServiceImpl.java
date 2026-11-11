@@ -222,6 +222,7 @@ public class SeatServiceImpl implements SeatService {
      * 批量删除座位
      * @param ids
      */
+    @Transactional
     public void deleteBatch(List<Long> ids) {
         List<Seat>seats=new ArrayList<>();
         for (Long id : ids) {
@@ -231,13 +232,14 @@ public class SeatServiceImpl implements SeatService {
             }
             seats.add(seat);
         }
-        for(Seat seat:seats){
-            int count = scheduleMapper.countOnScheduled(seat.getHallId());
-            if(count>0)
+        //查询是否有正在上映的影厅或座位已售出，有则抛异常
+            int futureCount = scheduleSeatMapper.countBySeatIdsFuture(ids);
+            if(futureCount>0)
             {
                 throw new DeletionNotAllowedException(MessageConstant.SEAT_ON_SALE);
             }
-        }
+        scheduleSeatMapper.deleteBatchBySeatIds(ids);
+        seatMapper.deleteBatch(ids);
 
     }
 }

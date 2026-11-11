@@ -71,8 +71,20 @@
           and schedule.begin_time &gt;= now() and schedule_seat.status in(1,2)
     </select>
     <select id="countBySeatIdFuture" resultType="java.lang.Integer">
-        select count(*) from schedule_seat ss left join schedule s on ss.seat_id = s.id
+        select count(*) from schedule_seat ss left join schedule s on ss.schedule_id = s.id
         where ss.seat_id=#{seatId} and s.status =1 and ss.status in (1,2) and s.end_time &gt;now()
+    </select>
+    <select id="countBySeatIdsFuture" resultType="java.lang.Integer">
+        select count(distinct ss.seat_id)
+        from schedule_seat ss
+        join schedule s on ss.schedule_id = s.id
+        where ss.seat_id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+        and s.status = 1
+        and s.end_time &gt; now()
+        and ss.status in (1, 2)
     </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功 -->

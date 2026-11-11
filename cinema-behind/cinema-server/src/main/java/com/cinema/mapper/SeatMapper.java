@@ -111,4 +111,10 @@ public interface SeatMapper {
      */
     @AutoFill(OperationType.INSERT)
     void update(Seat seat);
+
+    /**
+     * 批量删除
+     * @param ids
+     */
+    void deleteBatch(List<Long> ids);
 }
