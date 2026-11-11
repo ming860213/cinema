@@ -224,13 +224,11 @@ public class SeatServiceImpl implements SeatService {
      */
     @Transactional
     public void deleteBatch(List<Long> ids) {
-        List<Seat>seats=new ArrayList<>();
         for (Long id : ids) {
             Seat seat = seatMapper.getById(id);
-            if(seat==null){
+            if (seat == null) {
                 throw new BaseException(MessageConstant.SEAT_NOT_FOUND);
             }
-            seats.add(seat);
         }
         //查询是否有正在上映的影厅或座位已售出，有则抛异常
             int futureCount = scheduleSeatMapper.countBySeatIdsFuture(ids);
