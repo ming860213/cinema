@@ -96,10 +96,10 @@ public interface ScheduleSeatMapper {
 
     /**
      * 查询未来场次是否已售出
-     * @param id
+     * @param hallId
      * @return
      */
-    int countSoldByHallFuture(Long id);
+    int countSoldByHallFuture(Long hallId);
 
     /**
      * 释放所有未来场次座位

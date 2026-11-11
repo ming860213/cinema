@@ -54,4 +54,11 @@ public interface SeatService {
      * @param ids
      */
     void deleteBatch(List<Long> ids);
+
+    /**
+     * 启用/停用座位
+     * @param status
+     * @param id
+     */
+    void startOrStop(Integer status, Long id);
 }

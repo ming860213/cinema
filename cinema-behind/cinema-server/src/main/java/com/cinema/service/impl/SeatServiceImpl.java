@@ -240,4 +240,24 @@ public class SeatServiceImpl implements SeatService {
         seatMapper.deleteBatch(ids);
 
     }
+
+    /**
+     * 启用或停用座位
+     * @param status
+     * @param id
+     */
+    public void startOrStop(Integer status, Long id) {
+        Seat oldSeat=seatMapper.getById(id);
+        if(oldSeat==null){
+            throw new BaseException(MessageConstant.SEAT_NOT_FOUND);
+        }
+        Seat seat=Seat.builder()
+                .id(id)
+                .status(status)
+                .build();
+        if(status==0&&scheduleSeatMapper.countBySeatIdFuture(seat.getId())>0){
+            throw new BaseException(MessageConstant.SEAT_ON_SALE);
+        }
+        seatMapper.update(seat);
+    }
 }

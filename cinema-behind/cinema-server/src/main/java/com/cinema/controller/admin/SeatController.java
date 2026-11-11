@@ -110,4 +110,12 @@ public class SeatController {
         seatService.deleteBatch(ids);
         return Result.success();
     }
+
+    @PostMapping("/status/{status}")
+    @ApiOperation(value = "启用/停用座位")
+    public Result startOrStop(@PathVariable Integer status, Long id){
+        log.info("座位修改状态为：{}",status==1? "启用":"停用");
+        seatService.startOrStop(status,id);
+        return Result.success();
+    }
 }
