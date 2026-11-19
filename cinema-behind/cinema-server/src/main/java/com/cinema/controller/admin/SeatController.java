@@ -111,6 +111,12 @@ public class SeatController {
         return Result.success();
     }
 
+    /**
+     * 启用/停用座位
+     * @param status
+     * @param id
+     * @return
+     */
     @PostMapping("/status/{status}")
     @ApiOperation(value = "启用/停用座位")
     public Result startOrStop(@PathVariable Integer status, Long id){

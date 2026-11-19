@@ -1,6 +1,5 @@
 package com.cinema.mapper;
 
-import com.cinema.dto.SeatDTO;
 import com.cinema.entity.Schedule;
 import com.cinema.entity.Seat;
 import com.cinema.vo.ScheduleSeatVO;
@@ -135,4 +134,12 @@ public interface ScheduleSeatMapper {
      * @return
      */
     int countBySeatIdsFuture(List<Long> ids);
+
+    /**
+     * 通过座位id和场次id查询是否售出
+     * @param seatIds
+     * @param scheduleId
+     * @return
+     */
+    Integer countIfNotSoldBySeatIds(List<Long> seatIds, Long scheduleId);
 }

@@ -86,6 +86,11 @@
         and s.end_time &gt; now()
         and ss.status in (1, 2)
     </select>
+    <select id="countIfNotSoldBySeatIds" resultType="Integer">
+        select count(*) from schedule_seat where status &lt;1 and schedule_id=#{scheduleId} and seat_id in <foreach collection="seatIds" separator="," item="seatId" close="(" open=")">
+        #{seatId}
+    </foreach>
+    </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功；预锁定时 orderId 传 null -->
     <update id="lockSeat">
