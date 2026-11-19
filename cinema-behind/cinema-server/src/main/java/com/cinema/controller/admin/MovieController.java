@@ -118,6 +118,11 @@ public class MovieController {
         return Result.success(movieVOList);
     }
 
+    /**
+     * 查询所有电影
+     * @param movieDTO
+     * @return
+     */
     @GetMapping("/listAll")
     @ApiOperation(value = "查询所有电影")
     public Result<List<MovieVO>> getAllMovieOnStatus(@RequestBody MovieDTO movieDTO) {

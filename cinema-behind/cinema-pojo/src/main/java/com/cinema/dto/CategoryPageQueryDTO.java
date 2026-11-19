@@ -15,6 +15,6 @@ public class CategoryPageQueryDTO implements Serializable {
     //分类名称
     private String name;
 
-    //分类类型 1商品分类  2套餐分类
+    //分类类型 1商品分类  2套餐分类 3 电影分类
     private Integer type;
 }
