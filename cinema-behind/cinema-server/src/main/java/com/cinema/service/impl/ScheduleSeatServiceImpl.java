@@ -31,7 +31,6 @@ public class ScheduleSeatServiceImpl implements ScheduleSeatService {
     /**
      * 查询场次座位图
      */
-    @Override
     public List<ScheduleSeatVO> listByScheduleId(Long scheduleId) {
         return scheduleSeatMapper.listByScheduleId(scheduleId);
     }
@@ -39,7 +38,6 @@ public class ScheduleSeatServiceImpl implements ScheduleSeatService {
     /**
      * 锁定座位：逐个条件更新，任一座位没抢到则整体回滚
      */
-    @Override
     @Transactional
     public LocalDateTime lock(ScheduleSeatDTO scheduleSeatDTO) {
         Long scheduleId = scheduleSeatDTO.getScheduleId();
@@ -72,7 +70,6 @@ public class ScheduleSeatServiceImpl implements ScheduleSeatService {
     /**
      * 释放座位：有 orderId 按订单释放，否则按取消选座释放预锁定座位
      */
-    @Override
     public void release(ScheduleSeatDTO scheduleSeatDTO) {
         if (scheduleSeatDTO.getOrderId() != null) {
             scheduleSeatMapper.releaseByOrderId(scheduleSeatDTO.getOrderId());
@@ -89,7 +86,6 @@ public class ScheduleSeatServiceImpl implements ScheduleSeatService {
     /**
      * 标记已售：只处理锁定中的座位，影响行数为 0 说明订单状态异常
      */
-    @Override
     public void markSold(Long orderId) {
         if (orderId == null) {
             throw new BaseException(MessageConstant.PARAM_ERROR);
