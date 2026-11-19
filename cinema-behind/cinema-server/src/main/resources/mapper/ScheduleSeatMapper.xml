@@ -87,16 +87,32 @@
         and ss.status in (1, 2)
     </select>
 
-    <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功 -->
+    <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功；预锁定时 orderId 传 null -->
     <update id="lockSeat">
         update schedule_seat
         set status           = 1,
-            order_id         = #{orderId},
+            order_id         = #{orderId,jdbcType=BIGINT},
             lock_expire_time = #{lockExpireTime},
             update_time      = now()
         where schedule_id = #{scheduleId}
           and seat_id = #{seatId}
           and status = 0
+    </update>
+
+    <!-- 取消选座：只释放未关联订单的预锁定座位，已关联订单的走 releaseByOrderId -->
+    <update id="releaseByScheduleAndSeats">
+        update schedule_seat
+        set status           = 0,
+            order_id         = null,
+            lock_expire_time = null,
+            update_time      = now()
+        where schedule_id = #{scheduleId}
+          and status = 1
+          and order_id is null
+          and seat_id in
+        <foreach collection="seatIds" item="seatId" open="(" close=")" separator=",">
+            #{seatId}
+        </foreach>
     </update>
 
     <!-- 取消订单或支付超时：锁定座位回到空闲 -->

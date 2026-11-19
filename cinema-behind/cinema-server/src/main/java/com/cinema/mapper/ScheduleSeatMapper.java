@@ -49,6 +49,14 @@ public interface ScheduleSeatMapper {
     int releaseByOrderId(Long orderId);
 
     /**
+     * 取消选座：释放未关联订单的预锁定座位
+     * @param scheduleId 场次id
+     * @param seatIds 座位id集合
+     * @return 影响行数
+     */
+    int releaseByScheduleAndSeats(@Param("scheduleId") Long scheduleId, @Param("seatIds") List<Long> seatIds);
+
+    /**
      * 按订单将锁定座位标记为已售（支付成功）
      * @param orderId 订单id
      * @return 影响行数
