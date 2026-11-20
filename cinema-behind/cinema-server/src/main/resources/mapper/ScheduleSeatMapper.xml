@@ -131,7 +131,7 @@
     </update>
 
     <!-- 取消订单或支付超时：锁定座位回到空闲 -->
-    <update id="releaseByOrderId">
+    <update id="releaseByOrderNum" >
         update schedule_seat
         set status           = 0,
             order_num         = null,
@@ -142,7 +142,7 @@
     </update>
 
     <!-- 支付成功：锁定座位转为已售 -->
-    <update id="markSoldByOrderId">
+    <update id="markSoldByOrderNum">
         update schedule_seat
         set status           = 2,
             lock_expire_time = null,
