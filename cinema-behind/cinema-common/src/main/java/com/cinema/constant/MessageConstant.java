@@ -43,4 +43,5 @@ public class MessageConstant {
     public static final String SEAT_LOCK_NOT_FOUND = "该订单没有锁定中的座位";
     public static final String SCHEDULE_SEAT_NOT_FOUND = "排片座位不存在";
     public static final String ORDER_PAYED = "该订单已支付";
+    public static final String TIME_TWO_HOUR = "距离开场2小时不到";
 }

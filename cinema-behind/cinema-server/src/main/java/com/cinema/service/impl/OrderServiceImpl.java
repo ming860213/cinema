@@ -162,7 +162,7 @@ public class OrderServiceImpl implements OrderService {
      * 用户取消订单
      * @param id
      */
-    //TODO释放座位
+    @Transactional
     public void userCancelOrder(Long id) {
         Orders order = orderMapper.getById(id);
         Integer status = order.getStatus();
@@ -171,6 +171,9 @@ public class OrderServiceImpl implements OrderService {
         }
         if(status >2){
             throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+        if(LocalDateTime.now().plusHours(2).isBefore(order.getOrderTime())){
+            throw new BaseException(MessageConstant.TIME_TWO_HOUR);
         }
         if(status==2){
             try {
@@ -192,6 +195,8 @@ public class OrderServiceImpl implements OrderService {
                 .cancelTime(LocalDateTime.now())
                 .build();
         orderMapper.update(orders);
+        scheduleSeatMapper.releaseByOrderNum(orders.getNumber());
+
     }
 
     //时间戳生成订单号
