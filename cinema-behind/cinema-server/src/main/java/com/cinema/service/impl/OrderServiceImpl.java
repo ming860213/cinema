@@ -15,6 +15,7 @@ import com.cinema.exception.OrderBusinessException;
 import com.cinema.mapper.*;
 import com.cinema.service.OrderService;
 import com.cinema.service.ScheduleSeatService;
+import com.cinema.utils.WeChatPayUtil;
 import com.cinema.vo.OrderPaymentVO;
 import com.cinema.vo.OrderVO;
 import lombok.extern.slf4j.Slf4j;
@@ -46,6 +47,8 @@ public class OrderServiceImpl implements OrderService {
     @Autowired
     private UserMapper userMapper;
 
+    @Autowired
+    private WeChatPayUtil weChatPayUtil;
     /**
      * 创建订单
      * @param orderDTO
@@ -156,11 +159,38 @@ public class OrderServiceImpl implements OrderService {
     }
 
     /**
-     * 取消订单
+     * 用户取消订单
      * @param id
      */
     public void userCancelOrder(Long id) {
-
+        Orders order = orderMapper.getById(id);
+        Integer status = order.getStatus();
+        if(order == null){
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        if(status >2){
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+        if(status==2){
+            try {
+                //微信退款
+                weChatPayUtil.refund(
+                        order.getNumber()
+                        ,order.getNumber()
+                        ,new BigDecimal(0.01)
+                        ,order.getAmount()
+                );
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+        Orders orders=Orders.builder()
+                .id(id)
+                .status(Orders.CANCELLED)
+                .cancelReason("用户取消")
+                .cancelTime(LocalDateTime.now())
+                .build();
+        orderMapper.update(orders);
     }
 
     //时间戳生成订单号
