@@ -41,4 +41,5 @@ public class MessageConstant {
     public static final String SCHEDULE_STARTED = "场次已开场，无法选座";
     public static final String SEAT_LOCKED = "座位已被占用，请重新选择";
     public static final String SEAT_LOCK_NOT_FOUND = "该订单没有锁定中的座位";
+    public static final String SCHEDULE_SEAT_NOT_FOUND = "排片座位不存在";
 }

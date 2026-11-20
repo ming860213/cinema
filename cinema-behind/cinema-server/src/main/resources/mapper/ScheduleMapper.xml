@@ -83,4 +83,10 @@
     <select id="countOnScheduled" resultType="java.lang.Integer">
         select count(id) from schedule where hall_id =#{hallId} and end_time &gt;now() and begin_time &lt;=now() and status=1
     </select>
+    <select id="getMovieNameById" resultType="java.lang.String">
+        select m.name as movieName from schedule s left join movie m on s.movie_id=m.id where s.id=#{id}
+    </select>
+    <select id="getHallNameById" resultType="java.lang.String">
+        select h.name as hallName from schedule left join hall h on schedule.hall_id=h.id where schedule.id=#{id}
+    </select>
 </mapper>

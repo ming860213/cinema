@@ -20,5 +20,5 @@ public class ScheduleSeatDTO implements Serializable {
     private List<Long> seatIds;
 
     //订单id（释放座位、标记已售时传入；取消选座时不传）
-    private Long orderId;
+    private String orderNum;
 }

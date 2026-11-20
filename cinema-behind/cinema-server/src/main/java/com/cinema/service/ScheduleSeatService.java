@@ -3,6 +3,7 @@ package com.cinema.service;
 import com.cinema.dto.ScheduleSeatDTO;
 import com.cinema.vo.ScheduleSeatVO;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -32,7 +33,15 @@ public interface ScheduleSeatService {
 
     /**
      * 按订单将锁定座位标记为已售（支付成功）
-     * @param orderId 订单id
+     * @param orderNum
      */
-    void markSold(Long orderId);
+    void markSold(String orderNum);
+
+    /**
+     * 修改座位价钱
+     * @param price
+     * @param scheduleId
+     * @param seatId
+     */
+    void updatePrice(BigDecimal price, Long scheduleId, Long seatId);
 }

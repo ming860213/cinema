@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -27,12 +28,14 @@ public class ScheduleSeat implements Serializable {
 
     //座位id
     private Long seatId;
+    //座位价钱
+    private BigDecimal price;
 
     //状态（0 空闲 1 锁定 2 已售）
     private Integer status;
 
     //关联订单id，锁定或售出后写入
-    private Long orderId;
+    private String orderNum;
 
     //锁定超时时间，用于未支付自动释放
     private LocalDateTime lockExpireTime;

@@ -3,9 +3,12 @@ package com.cinema.service.impl;
 import com.cinema.constant.MessageConstant;
 import com.cinema.dto.ScheduleSeatDTO;
 import com.cinema.entity.Schedule;
+import com.cinema.entity.ScheduleSeat;
+import com.cinema.entity.Seat;
 import com.cinema.exception.BaseException;
 import com.cinema.mapper.ScheduleMapper;
 import com.cinema.mapper.ScheduleSeatMapper;
+import com.cinema.mapper.SeatMapper;
 import com.cinema.service.ScheduleSeatService;
 import com.cinema.vo.ScheduleSeatVO;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -27,6 +31,8 @@ public class ScheduleSeatServiceImpl implements ScheduleSeatService {
     private ScheduleSeatMapper scheduleSeatMapper;
     @Autowired
     private ScheduleMapper scheduleMapper;
+    @Autowired
+    private SeatMapper seatMapper;
 
     /**
      * 查询场次座位图
@@ -55,7 +61,7 @@ public class ScheduleSeatServiceImpl implements ScheduleSeatService {
             throw new BaseException(MessageConstant.SCHEDULE_STARTED);
         }
 
-        //预锁定，订单创建后再关联 orderId
+        //预锁定，订单创建后再关联 orderNum
         LocalDateTime lockExpireTime = LocalDateTime.now().plusMinutes(LOCK_EXPIRE_MINUTES);
         for (Long seatId : seatIds) {
             int rows = scheduleSeatMapper.lockSeat(scheduleId, seatId, null, lockExpireTime);
@@ -68,11 +74,11 @@ public class ScheduleSeatServiceImpl implements ScheduleSeatService {
     }
 
     /**
-     * 释放座位：有 orderId 按订单释放，否则按取消选座释放预锁定座位
+     * 释放座位：有 orderNum 按订单释放，否则按取消选座释放预锁定座位
      */
     public void release(ScheduleSeatDTO scheduleSeatDTO) {
-        if (scheduleSeatDTO.getOrderId() != null) {
-            scheduleSeatMapper.releaseByOrderId(scheduleSeatDTO.getOrderId());
+        if (scheduleSeatDTO.getOrderNum() != null) {
+            scheduleSeatMapper.releaseByOrderNum(scheduleSeatDTO.getOrderNum());
             return;
         }
         if (scheduleSeatDTO.getScheduleId() == null
@@ -86,13 +92,36 @@ public class ScheduleSeatServiceImpl implements ScheduleSeatService {
     /**
      * 标记已售：只处理锁定中的座位，影响行数为 0 说明订单状态异常
      */
-    public void markSold(Long orderId) {
-        if (orderId == null) {
+    public void markSold(String orderNum) {
+        if (orderNum == null) {
             throw new BaseException(MessageConstant.PARAM_ERROR);
         }
-        int rows = scheduleSeatMapper.markSoldByOrderId(orderId);
+        int rows = scheduleSeatMapper.markSoldByOrderNum(orderNum);
         if (rows <= 0) {
             throw new BaseException(MessageConstant.SEAT_LOCK_NOT_FOUND);
         }
+    }
+
+    /**
+     * 修改座位价钱
+     * @param price
+     * @param scheduleId
+     * @param seatId
+     */
+    public void updatePrice(BigDecimal price, Long scheduleId, Long seatId) {
+        Seat seat=seatMapper.getById(seatId);
+        if(seat==null){
+            throw new BaseException(MessageConstant.SEAT_NOT_FOUND);
+        }
+        ScheduleSeat scheduleSeat=ScheduleSeat.builder()
+                                  .seatId(seatId)
+                                  .scheduleId(scheduleId)
+                                  .price(price)
+                                  .build();
+        ScheduleSeat scheduleSeatDb =scheduleSeatMapper.getByScheIdAndSeatId(scheduleId,seatId);
+        if(scheduleSeatDb==null){
+            throw new BaseException(MessageConstant.SCHEDULE_SEAT_NOT_FOUND);
+        }
+        scheduleSeatMapper.updatePrice(scheduleSeat);
     }
 }

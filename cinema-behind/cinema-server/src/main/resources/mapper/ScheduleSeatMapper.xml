@@ -5,17 +5,21 @@
 
     <!-- 按影厅生成场次座位，只取启用状态的座位 -->
     <insert id="insertByHallId">
-        insert into schedule_seat (schedule_id, seat_id, status, create_time, update_time)
-        select #{scheduleId}, s.id, 0, now(), now()
+        insert into schedule_seat (schedule_id, seat_id,  price, status, create_time, update_time)
+        select sc.id, s.id,
+               case when s.type = 2 then sc.base_price * 1.5 else sc.base_price end,
+               0, now(), now()
         from seat s
+                 join schedule sc on sc.id = #{scheduleId}
         where s.hall_id = #{hallId}
           and s.status = 1
     </insert>
     <insert id="insertFutureBySeats">
         insert into schedule_seat
-        (schedule_id, seat_id, seat_name, status, create_time, create_user, update_time, update_user)
-        select s.id, t.id, t.seat_name, 0,
-        now(), #{userId}, now(), #{userId}
+        (schedule_id, seat_id, price, status, create_time, create_user, update_time, update_user)
+        select s.id, t.id,
+        case when t.type = 2 then s.price * 1.5 else s.price end,
+        0, now(), #{userId}, now(), #{userId}
         from schedule s
         join seat t on t.hall_id = s.hall_id
         where s.hall_id = #{hallId}
@@ -91,12 +95,18 @@
         #{seatId}
     </foreach>
     </select>
+    <select id="sumPrice" resultType="java.math.BigDecimal">
+        select sum(price) from schedule_seat where schedule_id=#{scheduleId} and seat_id in <foreach collection="seatIds" item="seatId" separator="," close=")" open="(">
+        #{seatId}
+    </foreach>
+        and status =1
+    </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功；预锁定时 orderId 传 null -->
     <update id="lockSeat">
         update schedule_seat
         set status           = 1,
-            order_id         = #{orderId,jdbcType=BIGINT},
+            order_num        = #{orderNum,jdbcType=VARCHAR},
             lock_expire_time = #{lockExpireTime},
             update_time      = now()
         where schedule_id = #{scheduleId}
@@ -108,12 +118,12 @@
     <update id="releaseByScheduleAndSeats">
         update schedule_seat
         set status           = 0,
-            order_id         = null,
+            order_num        = null,
             lock_expire_time = null,
             update_time      = now()
         where schedule_id = #{scheduleId}
           and status = 1
-          and order_id is null
+          and order_num is null
           and seat_id in
         <foreach collection="seatIds" item="seatId" open="(" close=")" separator=",">
             #{seatId}
@@ -124,10 +134,10 @@
     <update id="releaseByOrderId">
         update schedule_seat
         set status           = 0,
-            order_id         = null,
+            order_num         = null,
             lock_expire_time = null,
             update_time      = now()
-        where order_id = #{orderId}
+        where order_num = #{orderNum}
           and status = 1
     </update>
 
@@ -137,7 +147,7 @@
         set status           = 2,
             lock_expire_time = null,
             update_time      = now()
-        where order_id = #{orderId}
+        where order_num = #{orderId}
           and status = 1
     </update>
 
@@ -145,7 +155,7 @@
     <update id="releaseExpired">
         update schedule_seat
         set status           = 0,
-            order_id         = null,
+            order_num         = null,
             lock_expire_time = null,
             update_time      = now()
         where status = 1
@@ -156,5 +166,21 @@
         set status = 0, update_time = now()
         where hall_id = #{hallId} and status = 1
           and begin_time &gt; now()
+    </update>
+    <update id="updatePrice">
+        update schedule_seat set price=#{price}
+        where seat_id=#{seatId} and schedule_id=#{scheduleId}
+    </update>
+
+    <update id="updateOrderNum">
+        update schedule_seat
+        set order_num   = #{number},update_time = now()
+        where schedule_id = #{scheduleId}
+          and status = 1
+          and order_num is null
+          and seat_id in
+        <foreach collection="seatIds" open="(" close=")" separator="," item="seatId">
+            #{seatId}
+        </foreach>
     </update>
 </mapper>

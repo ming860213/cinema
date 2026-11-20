@@ -123,4 +123,26 @@ public interface ScheduleMapper {
      * @param schedule
      */
     void updateStatusAfterNow(Schedule schedule);
+
+    /**
+     * 联表得到电影名字
+     * @param id
+     * @return
+     */
+    String getMovieNameById(Long id);
+
+    /**
+     * 获取开场时间
+     * @param id
+     * @return
+     */
+    @Select("select begin_time from schedule where id=#{id}")
+    LocalDateTime getBeginTimeById(Long id);
+
+    /**
+     * 获取影厅名字
+     * @param scheduleId
+     * @return
+     */
+    String getHallNameById(Long scheduleId);
 }

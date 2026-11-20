@@ -6,8 +6,10 @@ import com.cinema.dto.ScheduleSeatDTO;
 import com.cinema.entity.Orders;
 import com.cinema.entity.ScheduleSeat;
 import com.cinema.mapper.OrderMapper;
+import com.cinema.mapper.ScheduleMapper;
 import com.cinema.mapper.ScheduleSeatMapper;
 import com.cinema.service.OrderService;
+import com.cinema.service.ScheduleSeatService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,21 +29,18 @@ public class OrderServiceImpl implements OrderService {
     private OrderMapper orderMapper;
     @Autowired
     private ScheduleSeatMapper scheduleSeatMapper;
+    @Autowired
+    private ScheduleMapper scheduleMapper;
+
     /**
      * 创建订单
      * @param orderDTO
      */
     @Transactional
     public void createOrder(OrderDTO orderDTO) {
-        //查询座位是否预锁定，无则进行锁定操作
-        int count=scheduleSeatMapper.countIfNotSoldBySeatIds(orderDTO.getSeatIds(),orderDTO.getScheduleId());
-        if(count>0){
-            List<Long> seatIds = orderDTO.getSeatIds();
-            for(Long seatId:seatIds){
-                scheduleSeatMapper.lockSeat(orderDTO.getScheduleId(),seatId,null, LocalDateTime.now());
-            }
-        }
-        //生成订单号
+        List<Long>seatIds = orderDTO.getSeatIds();
+        Long scheduleId = orderDTO.getScheduleId();
+        //生成订单号并插入数据库
         Orders orders = Orders.builder()
                         .number(geneOrderNumber())
                         .status(Orders.PENDING_PAYMENT)
@@ -50,15 +49,17 @@ public class OrderServiceImpl implements OrderService {
                         .userId(BaseContext.getCurrentId())
                         .payMethod(orderDTO.getPayMethod())
                         .payStatus(Orders.UN_PAID)
-                        //TODO座位*金额
-                        .amount(0)
-                        //TODO
-                        .movieName().build();
-
+                        .amount(scheduleSeatMapper.sumPrice(seatIds,scheduleId))
+                        .movieName(scheduleMapper.getMovieNameById(scheduleId))
+                        .beginTime(scheduleMapper.getBeginTimeById(scheduleId))
+                        .hallName(scheduleMapper.getHallNameById(scheduleId))
+                        .userName(orderDTO.getUserName())
+                        .phone(orderDTO.getPhone())
+                        .remark(orderDTO.getRemark())
+                        .build();
         orderMapper.save(orders);
-        Long orderId = orders.getId();
         //订单号写入scheduleSeatMapper
-
+        scheduleSeatMapper.updateOrderNum(orders.getNumber(),scheduleId,seatIds);
         //返回订单信息
     }
 
