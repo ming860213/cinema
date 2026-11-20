@@ -162,6 +162,7 @@ public class OrderServiceImpl implements OrderService {
      * 用户取消订单
      * @param id
      */
+    //TODO释放座位
     public void userCancelOrder(Long id) {
         Orders order = orderMapper.getById(id);
         Integer status = order.getStatus();
