@@ -13,6 +13,7 @@ import com.cinema.entity.User;
 import com.cinema.exception.BaseException;
 import com.cinema.exception.OrderBusinessException;
 import com.cinema.mapper.*;
+import com.cinema.result.PageResult;
 import com.cinema.service.OrderService;
 import com.cinema.service.ScheduleSeatService;
 import com.cinema.utils.WeChatPayUtil;
@@ -197,6 +198,18 @@ public class OrderServiceImpl implements OrderService {
         orderMapper.update(orders);
         scheduleSeatMapper.releaseByOrderNum(orders.getNumber());
 
+    }
+
+    /**
+     * 用户订单查询
+     * @param page
+     * @param pageSize
+     * @param status
+     * @return
+     */
+    //TODO
+    public PageResult page(int page, int pageSize, Integer status) {
+        return null;
     }
 
     //时间戳生成订单号

@@ -2,6 +2,7 @@ package com.cinema.service;
 
 import com.cinema.dto.OrderDTO;
 import com.cinema.dto.OrdersPaymentDTO;
+import com.cinema.result.PageResult;
 import com.cinema.vo.OrderPaymentVO;
 import com.cinema.vo.OrderVO;
 
@@ -38,4 +39,13 @@ public interface OrderService {
      * @param id
      */
     void userCancelOrder(Long id);
+
+    /**
+     * 用户订单查询
+     * @param page
+     * @param pageSize
+     * @param status
+     * @return
+     */
+    PageResult page(int page, int pageSize, Integer status);
 }

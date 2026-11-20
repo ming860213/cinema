@@ -2,6 +2,7 @@ package com.cinema.controller.user;
 
 import com.cinema.dto.OrderDTO;
 import com.cinema.dto.OrdersPaymentDTO;
+import com.cinema.result.PageResult;
 import com.cinema.result.Result;
 import com.cinema.service.OrderService;
 import com.cinema.vo.OrderPaymentVO;
@@ -61,10 +62,29 @@ public class OrderController {
         return Result.success(orderVO);
     }
 
+    /**
+     * 用户取消订单
+     * @param id
+     * @return
+     */
     @PutMapping("/cancel/{id}")
     @ApiOperation("取消订单")
     public Result cancelOrder(@PathVariable Long id){
         orderService.userCancelOrder(id);
         return Result.success();
     }
+
+    /**
+     * 历史订单查询
+     * @param page
+     * @return
+     */
+    @GetMapping("/historyOrders")
+    @ApiOperation(value = "历史订单查询")
+    public Result<PageResult> PageQuery(int page,int pageSize,Integer status) {
+        log.info("历史订单查询：{}",page,pageSize,status);
+        PageResult pageResult=orderService.page(page,pageSize,status);
+        return Result.success(pageResult);
+    }
+
 }
