@@ -1,6 +1,8 @@
 package com.cinema.service;
 
 import com.cinema.dto.OrderDTO;
+import com.cinema.dto.OrdersPaymentDTO;
+import com.cinema.vo.OrderPaymentVO;
 import com.cinema.vo.OrderVO;
 
 public interface OrderService {
@@ -10,4 +12,17 @@ public interface OrderService {
      * @param orderDTO
      */
     OrderVO createOrder(OrderDTO orderDTO);
+
+    /**
+     * 订单支付
+     * @param ordersPaymentDTO
+     * @return
+     */
+    OrderPaymentVO payment(OrdersPaymentDTO ordersPaymentDTO);
+
+    /**
+     * 支付成功
+     * @param orderNumber
+     */
+    void paySuccess(String orderNumber);
 }

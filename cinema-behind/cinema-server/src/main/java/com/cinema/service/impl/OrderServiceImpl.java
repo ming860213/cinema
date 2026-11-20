@@ -3,6 +3,7 @@ package com.cinema.service.impl;
 import com.cinema.constant.MessageConstant;
 import com.cinema.context.BaseContext;
 import com.cinema.dto.OrderDTO;
+import com.cinema.dto.OrdersPaymentDTO;
 import com.cinema.dto.ScheduleSeatDTO;
 import com.cinema.entity.Orders;
 import com.cinema.entity.ScheduleSeat;
@@ -13,6 +14,7 @@ import com.cinema.mapper.ScheduleSeatMapper;
 import com.cinema.mapper.SeatMapper;
 import com.cinema.service.OrderService;
 import com.cinema.service.ScheduleSeatService;
+import com.cinema.vo.OrderPaymentVO;
 import com.cinema.vo.OrderVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
@@ -80,6 +82,25 @@ public class OrderServiceImpl implements OrderService {
         List<String>seatNames=seatMapper.getSeatNamesByIds(seatIds);
         orderVO.setSeatNames(seatNames);
         return orderVO;
+    }
+
+    /**
+     * 订单支付
+     * @param ordersPaymentDTO
+     * @return
+     */
+    //TODO
+    public OrderPaymentVO payment(OrdersPaymentDTO ordersPaymentDTO) {
+        return null;
+    }
+
+    /**
+     * 支付成功
+     * @param orderNumber
+     */
+    //TODO
+    public void paySuccess(String orderNumber) {
+
     }
 
     //时间戳生成订单号
