@@ -155,6 +155,14 @@ public class OrderServiceImpl implements OrderService {
         return orderVO;
     }
 
+    /**
+     * 取消订单
+     * @param id
+     */
+    public void userCancelOrder(Long id) {
+
+    }
+
     //时间戳生成订单号
     private String geneOrderNumber(){
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"))
