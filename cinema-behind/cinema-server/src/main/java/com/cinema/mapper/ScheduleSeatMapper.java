@@ -38,7 +38,8 @@ public interface ScheduleSeatMapper {
     int lockSeat(@Param("scheduleId") Long scheduleId,
                  @Param("seatId") Long seatId,
                  @Param("orderNum") String orderNum,
-                 @Param("lockExpireTime") LocalDateTime lockExpireTime);
+                 @Param("lockExpireTime") LocalDateTime lockExpireTime,
+                 @Param("lockUserId") Long lockUserId);
 
     /**
      * 按订单释放锁定的座位（取消订单或支付超时）
@@ -53,7 +54,7 @@ public interface ScheduleSeatMapper {
      * @param seatIds 座位id集合
      * @return 影响行数
      */
-    int releaseByScheduleAndSeats(@Param("scheduleId") Long scheduleId, @Param("seatIds") List<Long> seatIds);
+    int releaseByScheduleAndSeats(@Param("scheduleId") Long scheduleId, @Param("seatIds") List<Long> seatIds, @Param("lockUserId") Long lockUserId);
 
     /**
      * 按订单将锁定座位标记为已售（支付成功）
@@ -164,7 +165,7 @@ public interface ScheduleSeatMapper {
      * @param scheduleId
      * @return
      */
-    BigDecimal sumPrice(@Param("seatIds") List<Long> seatIds, @Param("scheduleId") Long scheduleId);
+    BigDecimal sumPrice(@Param("seatIds") List<Long> seatIds, @Param("scheduleId") Long scheduleId, @Param("lockUserId") Long lockUserId);
 
     /**
      * 订单号回填到预锁定的座位
@@ -173,5 +174,5 @@ public interface ScheduleSeatMapper {
      * @param seatIds 座位id集合
      * @return 影响行数（应等于 seatIds.size()）
      */
-    int updateOrderNum(@Param("number") String number, @Param("scheduleId") Long scheduleId, @Param("seatIds") List<Long> seatIds);
+    int updateOrderNum(@Param("number") String number, @Param("scheduleId") Long scheduleId, @Param("seatIds") List<Long> seatIds, @Param("lockUserId") Long lockUserId);
 }

@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS `schedule_seat` (
     `price`            DECIMAL(10, 2) NOT NULL DEFAULT 0 COMMENT '该座位在该场次的售价（生成库存时定价快照，VIP座=基础价×1.5）',
     `status`           TINYINT  NOT NULL DEFAULT 0 COMMENT '状态：0空闲 1锁定 2已售',
     `order_num`        VARCHAR(32)  DEFAULT NULL COMMENT '关联订单号（orders.number）',
+    `lock_user_id`     BIGINT       DEFAULT NULL COMMENT '锁定人用户id（仅锁定状态有值）',
     `lock_expire_time` DATETIME     DEFAULT NULL COMMENT '锁定超时时间',
     `create_time`      DATETIME     DEFAULT NULL COMMENT '创建时间',
     `create_user`      BIGINT       DEFAULT NULL COMMENT '创建人id',
@@ -32,3 +33,6 @@ CREATE TABLE IF NOT EXISTS `schedule_seat` (
 -- order_id 迁移为 order_num（关联 orders.number）：
 -- ALTER TABLE schedule_seat CHANGE COLUMN order_id order_num VARCHAR(32) DEFAULT NULL COMMENT '关联订单号（orders.number）';
 -- ALTER TABLE schedule_seat RENAME INDEX idx_order_id TO idx_order_num;
+
+-- 新增锁定人字段（认领订单和取消选座时校验归属）：
+-- ALTER TABLE schedule_seat ADD COLUMN lock_user_id BIGINT DEFAULT NULL COMMENT '锁定人用户id（仅锁定状态有值）' AFTER order_num;

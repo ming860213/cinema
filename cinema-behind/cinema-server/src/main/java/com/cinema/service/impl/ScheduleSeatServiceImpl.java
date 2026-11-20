@@ -1,6 +1,7 @@
 package com.cinema.service.impl;
 
 import com.cinema.constant.MessageConstant;
+import com.cinema.context.BaseContext;
 import com.cinema.dto.ScheduleSeatDTO;
 import com.cinema.entity.Schedule;
 import com.cinema.entity.ScheduleSeat;
@@ -61,10 +62,11 @@ public class ScheduleSeatServiceImpl implements ScheduleSeatService {
             throw new BaseException(MessageConstant.SCHEDULE_STARTED);
         }
 
-        //预锁定，订单创建后再关联 orderNum
+        //预锁定，订单创建后再关联 orderNum；lockUserId 记录锁定人，认领和取消选座时校验
         LocalDateTime lockExpireTime = LocalDateTime.now().plusMinutes(LOCK_EXPIRE_MINUTES);
+        Long currentUserId = BaseContext.getCurrentId();
         for (Long seatId : seatIds) {
-            int rows = scheduleSeatMapper.lockSeat(scheduleId, seatId, null, lockExpireTime);
+            int rows = scheduleSeatMapper.lockSeat(scheduleId, seatId, null, lockExpireTime, currentUserId);
             if (rows != 1) {
                 //座位被并发抢占或已锁定/已售，抛异常回滚本次已锁的座位
                 throw new BaseException(MessageConstant.SEAT_LOCKED);
@@ -86,7 +88,7 @@ public class ScheduleSeatServiceImpl implements ScheduleSeatService {
                 || scheduleSeatDTO.getSeatIds().isEmpty()) {
             throw new BaseException(MessageConstant.PARAM_ERROR);
         }
-        scheduleSeatMapper.releaseByScheduleAndSeats(scheduleSeatDTO.getScheduleId(), scheduleSeatDTO.getSeatIds());
+        scheduleSeatMapper.releaseByScheduleAndSeats(scheduleSeatDTO.getScheduleId(), scheduleSeatDTO.getSeatIds(), BaseContext.getCurrentId());
     }
 
     /**

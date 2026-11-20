@@ -99,7 +99,9 @@
         select sum(price) from schedule_seat where schedule_id=#{scheduleId} and seat_id in <foreach collection="seatIds" item="seatId" separator="," close=")" open="(">
         #{seatId}
     </foreach>
-        and status =1
+        and status = 1
+        and order_num is null
+        and lock_user_id = #{lockUserId}
     </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功；预锁定时 orderId 传 null -->
@@ -107,6 +109,7 @@
         update schedule_seat
         set status           = 1,
             order_num        = #{orderNum,jdbcType=VARCHAR},
+            lock_user_id     = #{lockUserId,jdbcType=BIGINT},
             lock_expire_time = #{lockExpireTime},
             update_time      = now()
         where schedule_id = #{scheduleId}
@@ -114,16 +117,18 @@
           and status = 0
     </update>
 
-    <!-- 取消选座：只释放未关联订单的预锁定座位，已关联订单的走 releaseByOrderId -->
+    <!-- 取消选座：只能释放自己预锁定（order_num 为空）的座位，已关联订单的走 releaseByOrderNum -->
     <update id="releaseByScheduleAndSeats">
         update schedule_seat
         set status           = 0,
             order_num        = null,
+            lock_user_id     = null,
             lock_expire_time = null,
             update_time      = now()
         where schedule_id = #{scheduleId}
           and status = 1
           and order_num is null
+          and lock_user_id = #{lockUserId}
           and seat_id in
         <foreach collection="seatIds" item="seatId" open="(" close=")" separator=",">
             #{seatId}
@@ -135,6 +140,7 @@
         update schedule_seat
         set status           = 0,
             order_num         = null,
+            lock_user_id     = null,
             lock_expire_time = null,
             update_time      = now()
         where order_num = #{orderNum}
@@ -145,9 +151,10 @@
     <update id="markSoldByOrderNum">
         update schedule_seat
         set status           = 2,
+            lock_user_id     = null,
             lock_expire_time = null,
             update_time      = now()
-        where order_num = #{orderId}
+        where order_num = #{orderNum}
           and status = 1
     </update>
 
@@ -156,6 +163,7 @@
         update schedule_seat
         set status           = 0,
             order_num         = null,
+            lock_user_id     = null,
             lock_expire_time = null,
             update_time      = now()
         where status = 1
@@ -178,6 +186,7 @@
         where schedule_id = #{scheduleId}
           and status = 1
           and order_num is null
+          and lock_user_id = #{lockUserId}
           and seat_id in
         <foreach collection="seatIds" open="(" close=")" separator="," item="seatId">
             #{seatId}

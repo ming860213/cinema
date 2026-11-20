@@ -117,4 +117,11 @@ public interface SeatMapper {
      * @param ids
      */
     void deleteBatch(List<Long> ids);
+
+    /**
+     * 获取座位名
+     * @param seatIds
+     * @return
+     */
+    List<String> getSeatNamesByIds(List<Long> seatIds);
 }

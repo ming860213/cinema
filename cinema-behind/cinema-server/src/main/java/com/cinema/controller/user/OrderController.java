@@ -3,6 +3,7 @@ package com.cinema.controller.user;
 import com.cinema.dto.OrderDTO;
 import com.cinema.result.Result;
 import com.cinema.service.OrderService;
+import com.cinema.vo.OrderVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
@@ -27,7 +28,7 @@ public class OrderController {
      */
     @PostMapping
     @ApiOperation(value = "创建订单")
-    public Result createOrder(@RequestBody OrderDTO orderDTO){
+    public Result<OrderVO> createOrder(@RequestBody OrderDTO orderDTO){
         log.info("创建订单：{}",orderDTO);
         orderService.createOrder(orderDTO);
         return Result.success();
