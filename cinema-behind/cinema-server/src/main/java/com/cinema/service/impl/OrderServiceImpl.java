@@ -1,5 +1,7 @@
 package com.cinema.service.impl;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.cinema.constant.MessageConstant;
 import com.cinema.context.BaseContext;
 import com.cinema.dto.OrderDTO;
@@ -7,11 +9,10 @@ import com.cinema.dto.OrdersPaymentDTO;
 import com.cinema.dto.ScheduleSeatDTO;
 import com.cinema.entity.Orders;
 import com.cinema.entity.ScheduleSeat;
+import com.cinema.entity.User;
 import com.cinema.exception.BaseException;
-import com.cinema.mapper.OrderMapper;
-import com.cinema.mapper.ScheduleMapper;
-import com.cinema.mapper.ScheduleSeatMapper;
-import com.cinema.mapper.SeatMapper;
+import com.cinema.exception.OrderBusinessException;
+import com.cinema.mapper.*;
 import com.cinema.service.OrderService;
 import com.cinema.service.ScheduleSeatService;
 import com.cinema.vo.OrderPaymentVO;
@@ -25,7 +26,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 @Service
@@ -40,6 +43,8 @@ public class OrderServiceImpl implements OrderService {
     private ScheduleMapper scheduleMapper;
     @Autowired
     private SeatMapper seatMapper;
+    @Autowired
+    private UserMapper userMapper;
 
     /**
      * 创建订单
@@ -91,7 +96,18 @@ public class OrderServiceImpl implements OrderService {
      */
     //TODO
     public OrderPaymentVO payment(OrdersPaymentDTO ordersPaymentDTO) {
-        return null;
+        Long userId = BaseContext.getCurrentId();
+        User user=userMapper.getById(userId);
+        //调用微信支付接口，生成预支付交易单(需要工商户的资质，直接跳过)
+        JSONObject jsonObject=new JSONObject();
+        if (jsonObject.getString("code") != null && jsonObject.getString("code").equals("ORDERPAID")) {
+            throw new OrderBusinessException(MessageConstant.ORDER_PAYED);
+        }
+
+        OrderPaymentVO vo = jsonObject.toJavaObject(OrderPaymentVO.class);
+        vo.setPackageStr(jsonObject.getString("package"));
+
+        return vo;
     }
 
     /**
@@ -100,7 +116,43 @@ public class OrderServiceImpl implements OrderService {
      */
     //TODO
     public void paySuccess(String orderNumber) {
+        //取得订单
+        Orders orderDb=orderMapper.getByOrderNumber(orderNumber);
 
+        //构造订单(生成取票码)
+        Orders orders=Orders.builder()
+                     .id(orderDb.getId())
+                     .number(orderDb.getNumber())
+                     .payStatus(Orders.PAY_SUCCESS)
+                     .ticketCode(geneOrderNumber())
+                     .checkoutTime(LocalDateTime.now())
+                     .build();
+        //更新订单
+        orderMapper.update(orders);
+        Map map=new HashMap();
+        map.put("type",1);//下单提醒
+        map.put("orderId",orderDb.getId());
+        map.put("content","订单号:"+orderDb.getNumber());
+        String json = JSON.toJSONString(map);
+    }
+
+    /**
+     * 查询订单详情
+     * @param id
+     * @return
+     */
+    public OrderVO getOrderDetail(Long id) {
+        //获取订单
+        Orders orders=orderMapper.getById(id);
+        if(orders==null){
+            throw new BaseException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        OrderVO orderVO=new OrderVO();
+        BeanUtils.copyProperties(orders,orderVO);
+        //获取同一订单号的座位名
+        List<String> seatNames = scheduleSeatMapper.getSeatNamesByOrderNum(orders.getNumber());
+        orderVO.setSeatNames(seatNames);
+        return orderVO;
     }
 
     //时间戳生成订单号

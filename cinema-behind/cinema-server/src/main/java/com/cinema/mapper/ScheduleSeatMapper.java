@@ -175,4 +175,11 @@ public interface ScheduleSeatMapper {
      * @return 影响行数（应等于 seatIds.size()）
      */
     int updateOrderNum(@Param("number") String number, @Param("scheduleId") Long scheduleId, @Param("seatIds") List<Long> seatIds, @Param("lockUserId") Long lockUserId);
+
+    /**
+     * 通过订单号查询座位名
+     * @param number
+     * @return
+     */
+    List<String> getSeatNamesByOrderNum(String number);
 }

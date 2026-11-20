@@ -2,6 +2,7 @@ package com.cinema.mapper;
 
 import com.cinema.entity.User;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 @Mapper
 public interface UserMapper {
@@ -17,4 +18,12 @@ public interface UserMapper {
      * @param user
      */
     void insert(User user);
+
+    /**
+     * 通过id获取用户信息
+     * @param id
+     * @return
+     */
+    @Select("select * from user where id=#{id}")
+    User getById(Long id);
 }

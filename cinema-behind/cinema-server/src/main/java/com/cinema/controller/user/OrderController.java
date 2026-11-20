@@ -33,6 +33,12 @@ public class OrderController {
         return Result.success();
     }
 
+    /**
+     * 订单支付
+     * @param ordersPaymentDTO
+     * @return
+     * @throws Exception
+     */
     @PutMapping("/payment")
     @ApiOperation(value = "订单支付")
     public Result<OrderPaymentVO> payment(@RequestBody OrdersPaymentDTO ordersPaymentDTO) throws Exception {
@@ -41,5 +47,17 @@ public class OrderController {
         log.info("生成预支付交易单：{}", orderPaymentVO);
         orderService.paySuccess(ordersPaymentDTO.getOrderNumber());
         return Result.success(orderPaymentVO);
+    }
+
+    /**
+     * 查看订单详情
+     * @param id
+     * @return
+     */
+    @GetMapping("/orderdetail/{id}")
+    @ApiOperation(value = "查看订单详情")
+    public Result<OrderVO> getOrderDetail(@PathVariable Long id) {
+        OrderVO orderVO=orderService.getOrderDetail(id);
+        return Result.success(orderVO);
     }
 }

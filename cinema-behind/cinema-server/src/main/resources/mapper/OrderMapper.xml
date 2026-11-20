@@ -7,4 +7,18 @@
         insert orders (number, status, schedule_id, user_id, order_time, pay_method, pay_status, amount, movie_name, begin_time, hall_name, user_name, phone, remark, create_time, update_time) VALUES
         (#{number},#{status},#{scheduleId},#{userId},#{orderTime},#{payMethod},#{payStatus},#{amount},#{movieName},#{beginTime},#{userName},#{phone},#{remark},#{createTime},#{updateTime})
     </insert>
+    <update id="update">
+        update orders <set>
+        <if test="cancelReason !=null and cancelReason !=''">and cancel_reason=#{cancelReason},</if>
+        <if test="updateTime !=null">and update_time=#{updateTime},</if>
+        <if test="beginTime!=null">and begin_time=#{beginTime},</if>
+        <if test="checkoutTime !=null">and checkout_time=#{checkoutTime},</if>
+        <if test="cancelTime!=null">and cancel_time=#{cancelTime},</if>
+        <if test="status!=null">and status=#{status},</if>
+        <if test="payStatus!=null">and pay_status=#{payStatus},</if>
+        <if test="payMethod!=null">and pay_method=#{payMethod},</if>
+        <if test="ticketCode !=null">and ticket_code=#{ticketCode},</if>
+        where id=#{id}
+    </set>
+    </update>
 </mapper>

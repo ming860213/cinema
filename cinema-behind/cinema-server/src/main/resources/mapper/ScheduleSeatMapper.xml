@@ -103,6 +103,10 @@
         and order_num is null
         and lock_user_id = #{lockUserId}
     </select>
+    <select id="getSeatNamesByOrderNum" resultType="java.lang.String">
+        select s.seat_name as seatName from schedule_seat ss left join seat s on ss.seat_id = s.id where ss.order_num=#{number}
+        order by s.row_num, s.col_num
+    </select>
 
     <!-- 条件更新：只有空闲座位才能锁定，影响行数为 1 表示抢座成功；预锁定时 orderId 传 null -->
     <update id="lockSeat">
