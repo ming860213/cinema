@@ -1,10 +1,12 @@
 package com.cinema.mapper;
 
 import com.cinema.annotation.AutoFill;
+import com.cinema.dto.OrdersPageQueryDTO;
 import com.cinema.entity.Orders;
 import com.cinema.enumeration.OperationType;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.springframework.data.domain.Page;
 
 @Mapper
 public interface OrderMapper {
@@ -38,4 +40,11 @@ public interface OrderMapper {
      */
     @Select("select * from orders where id=#{id}")
     Orders getById(Long id);
+
+    /**
+     * 查询订单
+     * @param ordersPageQueryDTO
+     * @return
+     */
+    Page<Orders> page(OrdersPageQueryDTO ordersPageQueryDTO);
 }
