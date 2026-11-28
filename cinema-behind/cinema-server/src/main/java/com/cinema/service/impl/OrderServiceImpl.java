@@ -5,6 +5,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.cinema.constant.MessageConstant;
 import com.cinema.context.BaseContext;
 import com.cinema.dto.OrderDTO;
+import com.cinema.dto.OrdersPageQueryDTO;
 import com.cinema.dto.OrdersPaymentDTO;
 import com.cinema.dto.ScheduleSeatDTO;
 import com.cinema.entity.Orders;
@@ -19,19 +20,18 @@ import com.cinema.service.ScheduleSeatService;
 import com.cinema.utils.WeChatPayUtil;
 import com.cinema.vo.OrderPaymentVO;
 import com.cinema.vo.OrderVO;
+import com.github.pagehelper.PageHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
+import java.util.*;
 
 @Service
 @Slf4j
@@ -202,14 +202,23 @@ public class OrderServiceImpl implements OrderService {
 
     /**
      * 用户订单查询
-     * @param page
+     * @param pageNum
      * @param pageSize
      * @param status
      * @return
      */
     //TODO
-    public PageResult page(int page, int pageSize, Integer status) {
-        return null;
+    public PageResult page(int pageNum, int pageSize, Integer status) {
+        PageHelper.startPage(pageNum,pageSize);
+
+        Long currentId = BaseContext.getCurrentId();
+        OrdersPageQueryDTO ordersPageQueryDTO=new OrdersPageQueryDTO();
+        ordersPageQueryDTO.setStatus(status);
+        ordersPageQueryDTO.setUserId(currentId);
+        Page<Orders> page=orderMapper.page(ordersPageQueryDTO);
+        List<OrderVO>list=new ArrayList<>();
+
+        return new PageResult(page.getTotalPages(),list);
     }
 
     //时间戳生成订单号
