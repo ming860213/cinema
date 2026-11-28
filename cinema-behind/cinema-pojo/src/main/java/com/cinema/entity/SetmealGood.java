@@ -24,7 +24,7 @@ public class SetmealGood implements Serializable {
     private Long setmealId;
 
     //商品id
-    private Long dishId;
+    private Long goodId;
 
     //商品名称 （冗余字段）
     private String name;
