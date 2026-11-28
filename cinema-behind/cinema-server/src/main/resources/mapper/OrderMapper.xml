@@ -21,7 +21,7 @@
         where id=#{id}
     </set>
     </update>
-    <select id="page" resultType="com.cinema.entity.Orders">
+    <select id="page" resultType="com.cinema.vo.OrderVO">
         select * from orders <where>
         <if test="status !=null"> and status=#{status}</if>
         <if test="number !=null"> and number=#{number}</if>

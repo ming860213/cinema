@@ -4,9 +4,10 @@ import com.cinema.annotation.AutoFill;
 import com.cinema.dto.OrdersPageQueryDTO;
 import com.cinema.entity.Orders;
 import com.cinema.enumeration.OperationType;
+import com.cinema.vo.OrderVO;
+import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
-import org.springframework.data.domain.Page;
 
 @Mapper
 public interface OrderMapper {
@@ -46,5 +47,5 @@ public interface OrderMapper {
      * @param ordersPageQueryDTO
      * @return
      */
-    Page<Orders> page(OrdersPageQueryDTO ordersPageQueryDTO);
+    Page<OrderVO> page(OrdersPageQueryDTO ordersPageQueryDTO);
 }

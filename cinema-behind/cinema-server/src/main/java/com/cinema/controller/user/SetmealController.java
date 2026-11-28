@@ -40,7 +40,7 @@ public class SetmealController {
      * @param id
      * @return
      */
-    @GetMapping("/dish/{id}")
+    @GetMapping("/good/{id}")
     @Cacheable(cacheNames = "setmealGoodCache",key = "id")
     @ApiOperation(value = "根据套餐id查询包含的商品")
     public Result<List<GoodItemVO>> checkGood(@PathVariable Long id){

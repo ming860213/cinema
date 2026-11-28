@@ -20,11 +20,11 @@ import com.cinema.service.ScheduleSeatService;
 import com.cinema.utils.WeChatPayUtil;
 import com.cinema.vo.OrderPaymentVO;
 import com.cinema.vo.OrderVO;
+import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,6 +32,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -207,7 +208,6 @@ public class OrderServiceImpl implements OrderService {
      * @param status
      * @return
      */
-    //TODO
     public PageResult page(int pageNum, int pageSize, Integer status) {
         PageHelper.startPage(pageNum,pageSize);
 
@@ -215,10 +215,8 @@ public class OrderServiceImpl implements OrderService {
         OrdersPageQueryDTO ordersPageQueryDTO=new OrdersPageQueryDTO();
         ordersPageQueryDTO.setStatus(status);
         ordersPageQueryDTO.setUserId(currentId);
-        Page<Orders> page=orderMapper.page(ordersPageQueryDTO);
-        List<OrderVO>list=new ArrayList<>();
-
-        return new PageResult(page.getTotalPages(),list);
+        Page<OrderVO> page=orderMapper.page(ordersPageQueryDTO);
+        return new PageResult(page.getTotal(),page.getResult());
     }
 
     //时间戳生成订单号

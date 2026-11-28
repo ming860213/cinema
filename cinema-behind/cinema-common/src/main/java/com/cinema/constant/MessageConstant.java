@@ -44,4 +44,14 @@ public class MessageConstant {
     public static final String SCHEDULE_SEAT_NOT_FOUND = "排片座位不存在";
     public static final String ORDER_PAYED = "该订单已支付";
     public static final String TIME_TWO_HOUR = "距离开场2小时不到";
+    public static final String GOODS_ORDER_NOT_FOUND = "商品订单不存在";
+    public static final String GOODS_ORDER_STATUS_ERROR = "商品订单状态错误";
+    public static final String GOODS_ORDER_NO_PERMISSION = "无权操作该订单";
+    public static final String GOODS_ORDER_ITEMS_EMPTY = "下单商品不能为空";
+    public static final String GOODS_ORDER_ITEM_INVALID = "商品与套餐必须且只能选择一个";
+    public static final String GOODS_ORDER_NUMBER_ERROR = "商品份数必须大于0";
+    public static final String GOODS_NOT_FOUND = "商品不存在";
+    public static final String GOODS_OFF_SALE = "商品已停售";
+    public static final String SETMEAL_NOT_FOUND = "套餐不存在";
+    public static final String SETMEAL_OFF_SALE = "套餐已停售";
 }
