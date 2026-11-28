@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.cinema.mapper.GoodsOrderDetailMapper">
+
+    <insert id="insertBatch">
+        insert into goods_order_detail (order_id, good_id, setmeal_id, name, image, price, number, amount)
+        values
+        <foreach collection="details" item="detail" separator=",">
+            (#{detail.orderId}, #{detail.goodId}, #{detail.setmealId}, #{detail.name},
+             #{detail.image}, #{detail.price}, #{detail.number}, #{detail.amount})
+        </foreach>
+    </insert>
+
+    <select id="getByOrderId" resultType="com.cinema.entity.GoodsOrderDetail">
+        select * from goods_order_detail where order_id = #{orderId} order by id
+    </select>
+
+    <select id="getByOrderIds" resultType="com.cinema.entity.GoodsOrderDetail">
+        select * from goods_order_detail
+        where order_id in
+        <foreach collection="orderIds" item="orderId" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+        order by id
+    </select>
+</mapper>
